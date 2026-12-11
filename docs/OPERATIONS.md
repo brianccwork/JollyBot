@@ -1,0 +1,21 @@
+# Runtime notes
+
+The synchronous interaction receiver verifies Discord's Ed25519 signature over the original timestamp and body. It rejects invalid signatures and timestamps more than five minutes old or over thirty seconds in the future. PING, modal opening, hints, fun commands and host preview return directly without storage. Stateful commands enqueue a Netlify background job and return an ephemeral deferred response. The worker verifies the original signature again, processes the command and edits the deferred reply using the interaction token. No request body, guessed word, bot token or interaction token is logged.
+
+The receiver waits at most 1.8 seconds for Netlify's background-queue acknowledgement. Discord requires an initial response within three seconds. Netlify cold-start/network delays can still cause a failed interaction; there is no guarantee that every infrastructure delay stays inside Discord's deadline. If a response fails, check My progress before trying again. A recorded guess is durable even if the webhook reply fails.
+
+Blobs storage is site-wide, with strong reads. Every member's season is one JSON record so recording a guess, increasing the attempt count and replacing the best daily score form one conditional write. New records use `onlyIfNew`; updates use the ETag with `onlyIfMatch`. Conflicts retry against current state; no unconditional fallback exists. Separate warm/cold function instances therefore use the same attempt limit. The original interaction ID is saved with its receipt to make retries idempotent.
+
+Season metadata stores the scoring fingerprint and pause state. Pause/resume request IDs are remembered so a background retry of an old pause cannot undo a newer resume. A pause applies to new processing; work already in flight can complete. Shared hints and calendar deadlines continue during a pause.
+
+The worker gets the original request timestamp. A direct slash guess queued across midnight is rejected instead of being charged to the next day's word. Modal IDs contain both season ID and day; stale/old-season forms are rejected. The actual saved guess clock is server time; a player's local clock is never trusted.
+
+The publisher uses conditional leases to serialize overlapping scheduled/manual refreshes. A footer marker reconciles an unrecorded Discord send by searching the last 100 channel messages. Sending a Discord message and saving its ID cannot be a single atomic transaction across services. A crash followed by enough channel traffic to bury an unrecorded post can cause a duplicate post, while member scores/attempts remain protected. Manual `/jollyadmin panel` can restore a deleted panel or final post.
+
+The scheduled function runs only on a production deploy, every five minutes in UTC. Game date calculations always use America/Chicago. Hints unlock immediately in direct commands at their configured hour; the public panel catches up on the next scheduler run. The Christmas board similarly becomes accessible to `/leaderboard` at midnight Central even if the scheduled announcement is delayed. If the deployment is unavailable or usage-limited, posting waits until service resumes and a later scheduled invocation succeeds.
+
+The full leaderboard reads paginated player keys and fetches records in batches of sixteen. The public embed shows twenty participants; the CSV includes all records read. This is intended for a normal community Discord server. Very large seasons can exceed a scheduled function's thirty-second limit during aggregation; in that case a host can request the final panel/export through the background worker, whose execution allowance is longer.
+
+Backups: use Netlify's Blobs dashboard to download records from `jolly-guessathon`, preserving their keys, or keep a copy through your own Netlify backup tooling. This package does not expose a public raw-data download or a destructive reset endpoint. The final CSV contains rankings, names, Discord IDs, points, solves, attempts and days, rather than private word history.
+
+The static website publishes only `public/`, with images copied from `images/` at build. Source, archives, the answer pack and local `.env` are outside that directory. Use a private source repository to keep future answers from players.

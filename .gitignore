@@ -1,1 +1,10 @@
 .env
+.env.*
+!.env.example
+node_modules/
+.netlify/
+/public/assets/
+__pycache__/
+*.pyc
+*.sqlite3*
+*.log

@@ -1,0 +1,11 @@
+{
+  "event_id": "christmas-2026",
+  "start_date": "2026-12-10",
+  "days": 15,
+  "reveal_date": "2026-12-25",
+  "timezone": "America/Chicago",
+  "guesses_per_day": 5,
+  "points_per_heat": 10,
+  "solve_bonus": 500,
+  "hint_hours": [0, 8, 16]
+}

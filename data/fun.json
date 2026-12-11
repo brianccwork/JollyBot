@@ -1,0 +1,22 @@
+{
+  "secrets": [
+    "🎅 CLASSIFIED NORTH POLE MEMO: the naughty list is just a spreadsheet with too many tabs.",
+    "🦌 Rudolph's nose has a better uptime record than the workshop Wi-Fi.",
+    "📻 Elf radio, frequency 1225: maximum jolliness detected. Continue your festivities.",
+    "🤫 The sleigh has a cupholder. Santa refuses to explain the other seventeen buttons.",
+    "🎄 Secret unlocked: you may now refer to every minor inconvenience as an elf emergency.",
+    "🍪 The cookie audit has been delayed because the evidence was delicious.",
+    "🧦 Somewhere in the workshop, a single sock is running the entire operation.",
+    "📦 This message was packed by elf #404. The elf could not be found.",
+    "🛷 Sleigh patch notes: added more jingle; removed one suspicious squeak.",
+    "👀 Santa sees you when you're sleeping because you left your Discord status online.",
+    "☃️ The snowmen formed a committee. Their only policy is 'please stop turning up the heat.'",
+    "🔒 The vault password is definitely not HOHOHO. The elves have been informed."
+  ],
+  "art": {
+    "tree": "```text\n             *\n            /\\\n           /o \\\n          /o * \\\n         / * o *\\\n        /o * o * \\\n       /__________\\\n            ||\n         [__||__]\n      MAXIMUM JOLLY\n```",
+    "snowman": "```text\n         _===_\n        (o   o)\n        (  >  )\n      --(  :  )--\n       (   :   )\n      (_________)\n     FROSTY BUSINESS\n```",
+    "gift": "```text\n        __  __\n       /  \\/  \\\n       \\__/\\__/\n      +----++----+\n      |    ||    |\n      +----++----+\n      |    ||    |\n      +----++----+\n       OPEN FOR JOY\n```",
+    "sleigh": "```text\n           *       .\n       .      *\n         __________\n    ____/  HO HO! /\n   /___/________/___\n     \\_____________>\n        jingle.exe\n```"
+  }
+}
