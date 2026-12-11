@@ -96,9 +96,13 @@ HELP = (
 
 class ClassicJollyBot(discord.Client):
     def __init__(self, settings: Settings):
-        intents = discord.Intents.default()
+        intents = discord.Intents.none()
+        intents.guilds = True
+        intents.messages = True
         intents.message_content = True
-        super().__init__(intents=intents, allowed_mentions=discord.AllowedMentions.none(),
+        super().__init__(intents=intents, max_messages=None,
+                         member_cache_flags=discord.MemberCacheFlags.none(),
+                         allowed_mentions=discord.AllowedMentions.none(),
                          activity=discord.Game(name="🎄 Being jolly · !play"))
         self.settings = settings
         self.chat_guild_id = settings.guild_id

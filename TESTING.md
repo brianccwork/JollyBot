@@ -1,6 +1,6 @@
-# Verification · Jolly Bot 3.3.0
+# Verification · Jolly Bot 3.3.1
 
-**106 automated checks passed: 77 Node tests and 29 Python chat-worker tests.**
+**111 automated checks passed: 77 Node tests and 34 Python chat-worker tests.**
 
 The Node suite covers all 100 answers and aliases, 1,489 curated associations, 100 distinct feedback responses, normalization, spelling/semantic closeness, five-guess limits, repeated rounds, point caps, legacy-score import, previous-version fingerprint migration, paused-round recovery, interrupted starts, concurrent attempts, distinct active words, owner protection, stale forms and idempotent delivery.
 
@@ -26,3 +26,5 @@ py -3 -m unittest discover -s tests_classic -v
 ```
 
 Storage and Discord calls are mocked in automated tests. No live bot login, message post, score change, command registration or deployment was performed while preparing this package. A live Railway or Docker deployment was not run here. Confirm worker login, Discord permissions and real replies after installation using UPDATE_SETUP.md and RAILWAY_SETUP.md.
+
+The Discloud revision also exercises the Python HTTP client against a local signed Node game endpoint. The 20,000-message / 40-image stress run peaked near 37 MB RSS, and the complete Python suite near 42 MB. These are process measurements rather than a guarantee of the provider's container accounting. Live Discloud deployment remains to be verified. Read-only production checks found Netlify version 3.2.0 and a missing chat-game route; deploy the included matching backend first.

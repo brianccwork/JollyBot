@@ -2,7 +2,7 @@
 
 The original Jolly Bot replies, 🎄 reactions, pictures and secrets stay active. The optional guessing game starts with **`!play`**, uses **100 Christmas words**, and gives each member **five guesses per round**. Play whenever you like. Only the Christmas countdown runs on a schedule.
 
-Start with **[UPDATE_SETUP.md](UPDATE_SETUP.md)**. For hosting without your computer, follow **[RAILWAY_SETUP.md](RAILWAY_SETUP.md)**.
+Start with **[UPDATE_SETUP.md](UPDATE_SETUP.md)**. For hosting without your computer, follow **[DISCLOUD_SETUP.md](DISCLOUD_SETUP.md)**. Upload only the separate worker ZIP to Discloud.
 
 | Command or message | What happens |
 | --- | --- |
@@ -37,9 +37,9 @@ The Christmas board opens at midnight on December 25, 2026, in America/Chicago t
 | Where it runs | Responsibility |
 | --- | --- |
 | Existing Netlify project | Game API, public buttons, persistent points, images and Christmas countdown |
-| Railway, Render or another persistent Python worker | Message commands, original replies, reactions and online presence |
+| Discloud, Railway, Render or another persistent Python worker | Message commands, original replies, reactions and online presence |
 
-Both use the same Discord application and bot token. Railway can run the worker while your PC is off; this package keeps the existing Netlify game backend. It is not a complete migration of storage and countdown away from Netlify.
+Both use the same Discord application and bot token. Discloud can run the worker while your PC is off; this package keeps the existing Netlify game backend. The worker disables unused history/member caches for the free 100 MB allocation. It is not a complete migration of storage and countdown away from Netlify.
 
 Only the host management command group remains registered with Discord. Member game commands use the message prefixes above. Old seasonal activities stay archived. Original source backups remain under `archive/`; they are not executed.
 

@@ -1,13 +1,13 @@
 # Install the public Jolly Bot update
 
-This is version **3.3.0**. Keep your existing Discord application, token, server ID and Netlify project:
+This is version **3.3.1**. Keep your existing Discord application, token, server ID and Netlify project:
 
 https://dainty-brigadeiros-d17499.netlify.app/
 
 ## 1. Replace the project files
 
 1. Extract the ZIP.
-2. Copy the contents of its **JollyBot_Public** folder into your existing JollyBot repository, accepting overwrites.
+2. Copy the contents of its **JollyBot_Discloud_Project** folder into your existing JollyBot repository, accepting overwrites.
 3. Keep your real local `.env` and existing Git repository.
 4. Commit and push the changes to the branch connected to the existing Netlify site.
 
@@ -32,7 +32,7 @@ Check:
 
 https://dainty-brigadeiros-d17499.netlify.app/.netlify/functions/health
 
-It should show version **3.3.0**, `visibility: "public"`, `word_count: 100` and `scheduled_posts: "christmas_countdown_only"`. Health confirms configuration; the Discord tests below verify permissions and the worker.
+It should show version **3.3.1**, `visibility: "public"`, `word_count: 100` and `scheduled_posts: "christmas_countdown_only"`. Health confirms configuration; the Discord tests below verify permissions and the worker.
 
 The animation should load here:
 
@@ -59,7 +59,7 @@ Buttons and submitted guess forms still use that endpoint. No new Discord applic
 
 ## 4. Run one persistent worker
 
-Use **[RAILWAY_SETUP.md](RAILWAY_SETUP.md)** to keep Jolly Bot online without your computer or a batch file. The included Dockerfile automatically starts `python main.py`.
+Use **[DISCLOUD_SETUP.md](DISCLOUD_SETUP.md)** to keep Jolly Bot online without your computer or a batch file. Upload the separate worker ZIP; discloud.config selects Python 3.12 and main.py.
 
 The worker needs the same `DISCORD_TOKEN` and `GUILD_ID` as Netlify, plus:
 
@@ -142,7 +142,7 @@ Restart/redeploy the relevant host after changing its variables. Keep bot tokens
 | --- | --- |
 | Countdown works but bot is offline | Start the persistent Python worker on Railway or your existing worker host |
 | No reply to !play | Verify the worker is running and Message Content Intent is enabled |
-| Workshop cannot confirm a command | Deploy version 3.3.0 to Netlify; verify GAME_SITE_URL and matching tokens in both hosts; use !guess to reopen saved progress |
+| Workshop cannot confirm a command | Deploy version 3.3.1 to Netlify; verify GAME_SITE_URL and matching tokens in both hosts; use !guess to reopen saved progress |
 | Chat or reactions appear twice | Stop the extra Python worker |
 | No 🎄 reactions | Enable REACT_TO_MESSAGES and check Add Reactions plus Read Message History |
 | Old game button does not work | Use !guess to reopen with the new owner-bound controls |

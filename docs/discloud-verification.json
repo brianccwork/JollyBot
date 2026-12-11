@@ -1,0 +1,17 @@
+{
+  "checked_date": "2026-12-11",
+  "python": "3.12.16",
+  "node_tests": 77,
+  "python_tests": 34,
+  "message_stress_count": 20000,
+  "image_stress_count": 40,
+  "cached_messages_after_stress": 0,
+  "message_image_peak_rss_bytes": 36511744,
+  "python_suite_peak_rss_bytes": 42090496,
+  "discloud_free_memory_budget_bytes": 100000000,
+  "live_discloud_deployment": false,
+  "production_backend_health_version_at_check": "3.2.0",
+  "production_chat_game_get_status_at_check": 404,
+  "required_backend_package_version": "3.3.1",
+  "measurements_scope": "Local process RSS and simulated Discord, not the provider's container accounting."
+}
