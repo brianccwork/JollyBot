@@ -1358,5 +1358,158 @@
       "northern lights",
       "aurora"
     ]
+  },
+  "nativity_story": {
+    "related": [
+      "traditions",
+      "people",
+      "gifts"
+    ],
+    "words": [
+      "nativity",
+      "manger",
+      "wise men",
+      "shepherd",
+      "frankincense",
+      "myrrh",
+      "bethlehem",
+      "angel",
+      "mary",
+      "joseph",
+      "jesus",
+      "baby jesus",
+      "stable",
+      "gold",
+      "camel",
+      "magi",
+      "kings",
+      "holy family",
+      "straw",
+      "hay",
+      "incense",
+      "heaven",
+      "halo",
+      "gabriel"
+    ]
+  },
+  "winter_wear": {
+    "related": [
+      "clothing",
+      "fabric",
+      "snow"
+    ],
+    "words": [
+      "earmuffs",
+      "ear warmers",
+      "mittens",
+      "mitten",
+      "scarf",
+      "scarves",
+      "boots",
+      "sweater",
+      "jumper",
+      "coat",
+      "gloves",
+      "winter gloves",
+      "wool",
+      "knitted",
+      "hat",
+      "beanie",
+      "neck warmer",
+      "warm clothing",
+      "winter footwear",
+      "snow boots"
+    ]
+  },
+  "christmas_dinner": {
+    "related": [
+      "food",
+      "baking",
+      "nuts"
+    ],
+    "words": [
+      "turkey",
+      "ham",
+      "stuffing",
+      "gravy",
+      "brussels sprouts",
+      "cranberry",
+      "cranberries",
+      "cranberry sauce",
+      "christmas dinner",
+      "roast",
+      "roasted",
+      "pork",
+      "poultry",
+      "drumstick",
+      "potato",
+      "dinner",
+      "feast",
+      "side dish",
+      "cabbage",
+      "sprouts",
+      "gammon",
+      "sage",
+      "roast drippings"
+    ]
+  },
+  "baking_tools": {
+    "related": [
+      "baking",
+      "crafts",
+      "food"
+    ],
+    "words": [
+      "cookie cutter",
+      "baking tray",
+      "rolling pin",
+      "baking sheet",
+      "cookie sheet",
+      "sheet pan",
+      "oven tray",
+      "dough roller",
+      "pastry roller",
+      "biscuit cutter",
+      "whisk",
+      "mixing bowl",
+      "spatula",
+      "baking pan",
+      "cookie mold",
+      "kitchen",
+      "oven",
+      "flour",
+      "dough"
+    ]
+  },
+  "santa_post": {
+    "related": [
+      "gifts",
+      "santa_team",
+      "crafts"
+    ],
+    "words": [
+      "wish list",
+      "letter",
+      "stamp",
+      "mailbox",
+      "letterbox",
+      "post box",
+      "postage",
+      "mail",
+      "envelope",
+      "post office",
+      "dear santa",
+      "santa letter",
+      "writing",
+      "paper",
+      "note",
+      "handwritten",
+      "list",
+      "wishes",
+      "gift list",
+      "postal",
+      "delivery",
+      "postmark"
+    ]
   }
 }

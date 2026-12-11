@@ -1,57 +1,57 @@
-# Jolly Bot — the original chat bot, plus /play
+# Jolly Bot · Classic chat plus public guessing games
 
-This restores the original message reactions, replies and picture commands. The guessing game is an optional feature members open with **`/play` whenever they want**. The only automatic daily post is the **Christmas countdown**.
+The original Jolly Bot replies, 🎄 reactions, pictures and secrets stay active. The optional guessing game starts with **`!play`**, uses **100 Christmas words**, and gives each member **five guesses per round**. Play whenever you like. Only the Christmas countdown runs on a schedule.
 
-Read **[UPDATE_SETUP.md](UPDATE_SETUP.md)** to update your existing working installation. Keep your current Discord application, token, Netlify project and Interactions Endpoint URL.
+Start with **[UPDATE_SETUP.md](UPDATE_SETUP.md)**. For hosting without your computer, follow **[RAILWAY_SETUP.md](RAILWAY_SETUP.md)**.
 
-| Member action | Behavior |
+| Command or message | What happens |
 | --- | --- |
-| Ordinary chat or an image-only message | Jolly Bot adds its original 🎄 reaction |
-| `jolly`, festive emojis, `rudolph`, `ho ho ho`, etc. | Original responses from the existing `responses.py` and phrase list |
-| `help` | Classic commands plus clear instructions for the optional game |
-| `!generatejolly` / `!generatejollyimage` | An original Jolly Bot picture |
-| `?rudolph`, `?jolly`, etc. | Original-style private DM reply |
-| `jolly secret` / `!jollyart` | Extra secrets and Christmas text art |
-| `/play` or `!play` | Start a fresh private guessing round whenever you want |
-| `/guess` | Reopen the current round; adding a word submits it directly |
-| `/hint` | Reveal another free clue immediately, up to three per round |
-| `/jollyscore` or `!jollyscore` | Open private game progress |
-| `/share` | Spoiler-free color card |
-| `/lastgame` | Your last completed game's answer |
-| `/leaderboard` | Public game board after December 25 unlocks |
+| Ordinary chat or an image | Original 🎄 reaction |
+| `jolly`, festive emojis, `rudolph`, `ho ho ho` | Original chat responses |
+| `help` | Classic commands and game instructions |
+| `!generatejolly` / `!generatejollyimage` | Original Jolly Bot picture |
+| `?rudolph`, `?jolly` | Original private DM reply |
+| `jolly secret` / `!jollyart` | Secret messages and Christmas text art |
+| `!play` | Fresh public game with a new word and five attempts |
+| `!guess` | Reopen the unfinished game; keep its word and remaining attempts |
+| `!guess your word` | Submit to your current game; Make a guess opens a form instead |
+| `!jollyscore` / `!score` | Public view of your game progress |
+| `!share` | Color card without the guessed words |
+| `!lastgame` | Last completed round and answer |
+| `!leaderboard` | Christmas board, unlocked December 25 |
 
-Every round has **five guesses**. `/play` again starts a fresh round, including on the same day. Words are selected from the existing fifteen-word Christmas pack without repeating until that member has cycled through it. There are no daily game announcements, midnight resets, timed hint unlocks, or calendar restrictions on playing. A form from an older round cannot spend a new round's guesses.
+Each game panel identifies its player. Everyone can watch, but another member cannot spend your attempts or restart your round. Different active players receive different target words. Up to 100 distinct words can be active simultaneously; completing or replacing a round frees its old word. Reopening a paused game does not start a new one.
 
-The existing 1–100% heat engine, 100 preset replies and accepted aliases are retained. Correct answers display **HOT HOT HOT! You got it!**, the original animated success card, and the requested **56-frame `images/Tsq5.gif`** from the supplied GIFER page. The real animation is already included. You can replace that file with another real GIF, keeping its name, then redeploy Netlify. The static preview originally attached in chat is preserved separately in the archive.
+The game does not listen to ordinary conversation as guesses. `!guess help`, `!guess jolly`, and words entered in the guess form go straight to the game. Saying those words normally still uses the classic chat responses.
 
-Game points use the **best result per word**: best heat × 10 plus 500 for solving, with a maximum of 1,500 per word. Improved records add only the difference. Repeat rounds are welcome, but cannot farm the same word's points repeatedly. With the current fifteen-word pack, the maximum remains 22,500. Chat, images, reactions and help earn zero game points. Equal points and unique-word solves share rank; additional practice does not penalize a tie.
+The deterministic heat engine uses curated word associations, shared Christmas concepts, normalized word forms and spelling similarity. The pack has 1,489 curated associations and 100 distinct responses for 1–100% heat. Only the answer or an accepted alias earns 100%. There are no clues or clue buttons.
 
-Existing game points in the same Netlify Blobs store are read and merged by maximum for each word, rather than added twice. The old daily-game records are preserved. The original legacy chat-score JSON also remains preserved and is not added to the game board.
+A correct guess displays **HOT HOT HOT! You got it!**, the animated victory card and the supplied **56-frame `images/Tsq5.gif`**. That real GIF is included.
 
-The public Christmas board still becomes available on December 25 via a command. It is **not posted automatically**. The only scheduled announcement is one Christmas countdown per day, December 1–25, 2026, in **`1395104693847326941`**, using America/Chicago time. The five-minute scheduled check deduplicates the daily post. It never posts a game, target word, clue, Advent activity, leaderboard or `@everyone` mention.
+Points count only for the game: best heat × 10, plus 500 for a solve. Your best result for each word counts once; improving it adds only the difference. Maximum: 1,500 per word, 150,000 across 100 words. Practice rounds do not multiply an existing word's score. Ordinary chat never spends attempts or earns board points.
 
-## How the same bot gets both features
+Existing Netlify game points are merged by each word's maximum. The original 15 word IDs, answers and heat profiles remain stable. The recognized previous version's settings and saved rounds migrate to the new pack. Old daily-game records and legacy chat-score files remain preserved.
 
-| Runtime | Responsibility |
+The Christmas board opens at midnight on December 25, 2026, in America/Chicago through `!leaderboard`. It is not posted automatically. The only scheduled message is one Christmas countdown per Central date, December 1–25, 2026, in **1395104693847326941**. Its tracking footer is removed, while duplicate protection remains internal.
+
+| Where it runs | Responsibility |
 | --- | --- |
-| Existing Netlify project | `/play`, private rounds/buttons, game points, GIF assets, countdown |
-| `python main.py` on your PC or an always-on worker | Original chat replies, 🎄 reactions, image commands and online presence |
+| Existing Netlify project | Game API, public buttons, persistent points, images and Christmas countdown |
+| Railway, Render or another persistent Python worker | Message commands, original replies, reactions and online presence |
 
-These are the **same Discord bot account**, using the same token. Slash-command interactions continue going to the Netlify endpoint; ordinary message events arrive through the Python client's Gateway connection. The Python worker does not register or overwrite slash commands and never writes game scores.
+Both use the same Discord application and bot token. Railway can run the worker while your PC is off; this package keeps the existing Netlify game backend. It is not a complete migration of storage and countdown away from Netlify.
 
-Netlify Functions do not keep this Python message listener running continuously. Updating Netlify alone updates the game/countdown but cannot restore message reactions. Run the chat process where the old Python bot used to run, on your PC while it is on, or on a continuously running worker. An optional Render worker configuration and Dockerfile are included. Only run **one** copy of the Python chat worker to avoid duplicate replies.
-
-The old Advent activity and holiday event schedule stay archived, as requested. `!advent` explains that and points members to the game; it does not restart the activity. There is no Python daily scheduler.
-
-The original source remains in `archive/legacy_before_guessathon/` and the original pictures remain in `images/`. The uploaded root main/requirements were also backed up under `archive/before_classic_restore/`, and the previous daily-game server source/tests under `archive/daily_game_before_on_demand/`.
+Only the host management command group remains registered with Discord. Member game commands use the message prefixes above. Old seasonal activities stay archived. Original source backups remain under `archive/`; they are not executed.
 
 Checks:
 
 ```powershell
 npm.cmd ci
 npm.cmd test
+npm.cmd run check
+npm.cmd run build
 py -3 -m pip install -r requirements.txt
 py -3 -m unittest discover -s tests_classic -v
 ```
 
-See [TESTING.md](TESTING.md) for the verification scope. No live account settings were changed while preparing this update.
+See [TESTING.md](TESTING.md) for scope and limits.

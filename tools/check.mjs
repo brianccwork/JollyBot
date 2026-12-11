@@ -15,5 +15,5 @@ console.log(`Channel preset: ${DEFAULT_CHANNEL}`);
 console.log(`Game: on demand, five guesses per round. No calendar lock.`);
 console.log(`Only scheduled post: Christmas countdown · ${pack.event.timezone}`);
 console.log(`Christmas board unlock: ${revealAt().toISOString()}`);
-console.log(`${pack.puzzles.length} puzzles · ${Object.keys(pack.feedback).length} responses · ${commands.length} slash command groups`);
+console.log(`${pack.puzzles.length} Christmas words · ${Object.keys(pack.feedback).length} responses · ${commands.length} host command groups`);
 console.log("No Discord login or score writes were performed. Netlify health and /jollyadmin status verify live setup.");

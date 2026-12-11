@@ -12,11 +12,6 @@
       "plants": 46,
       "decorations": 48
     },
-    "hints": [
-      "A Christmas tradition with roots in the natural world.",
-      "It is often suspended above a doorway.",
-      "Stand beneath this plant and someone might ask for a kiss."
-    ],
     "neighbors": {
       "kissing plant": 98,
       "kissing bough": 98,
@@ -65,11 +60,6 @@
       "sweets": 65,
       "food": 38
     },
-    "hints": [
-      "Something festive that is made rather than grown.",
-      "It can become an edible little building.",
-      "A spiced baked treat, often shaped like a person or built into a house."
-    ],
     "neighbors": {
       "gingerbread man": 98,
       "gingerbread house": 98,
@@ -120,11 +110,6 @@
       "santa_team": 70,
       "transport": 34
     },
-    "hints": [
-      "An important member of a very seasonal team.",
-      "This animal is often pictured with antlers and a harness.",
-      "Dasher, Dancer and Rudolph are examples of this animal."
-    ],
     "neighbors": {
       "caribou": 98,
       "rudolph": 96,
@@ -178,11 +163,6 @@
       "fireplace": 64,
       "fabric": 52
     },
-    "hints": [
-      "It can hold a small Christmas surprise.",
-      "A festive version is hung up rather than worn.",
-      "A large decorative sock that Santa fills beside the fireplace."
-    ],
     "neighbors": {
       "sock": 97,
       "socks": 97,
@@ -233,11 +213,6 @@
       "ice": 75,
       "shapes": 53
     },
-    "hints": [
-      "Nature makes this winter decoration.",
-      "It starts as a tiny crystal high in the air.",
-      "A delicate, usually six-sided piece of falling snow."
-    ],
     "neighbors": {
       "snow crystal": 98,
       "ice crystal": 98,
@@ -286,11 +261,6 @@
       "toys": 58,
       "nuts": 60
     },
-    "hints": [
-      "A festive figure with a practical name.",
-      "It often looks like a wooden soldier with a moving jaw.",
-      "This Christmas ballet shares its name with a tool for opening nuts."
-    ],
     "neighbors": {
       "nutcracker soldier": 98,
       "nutcracker doll": 98,
@@ -338,11 +308,6 @@
       "tree_decor": 80,
       "fabric": 35
     },
-    "hints": [
-      "A decoration that loves to catch the light.",
-      "It is usually long, thin, shiny and draped over branches.",
-      "Metallic strands that make a Christmas tree shimmer."
-    ],
     "neighbors": {
       "icicle tinsel": 97,
       "lametta": 97,
@@ -390,11 +355,6 @@
       "decorations": 72,
       "shapes": 42
     },
-    "hints": [
-      "A welcoming Christmas decoration.",
-      "It often brings evergreen branches to the front door.",
-      "A circular arrangement of greenery, sometimes finished with a bow."
-    ],
     "neighbors": {
       "door wreath": 98,
       "evergreen wreath": 98,
@@ -446,11 +406,6 @@
       "santa_team": 79,
       "snow": 44
     },
-    "hints": [
-      "This festive ride needs no ordinary tires.",
-      "It glides on runners and can be pulled through snow.",
-      "Santa's flying vehicle, pulled by reindeer."
-    ],
     "neighbors": {
       "santa sledge": 98,
       "sledge": 95,
@@ -498,11 +453,6 @@
       "voices": 72,
       "traditions": 43
     },
-    "hints": [
-      "A tradition that travels through the air.",
-      "Friends may gather to share it door to door.",
-      "A Christmas song, like Silent Night, shared by a group of singers."
-    ],
     "neighbors": {
       "caroling": 98,
       "carolling": 98,
@@ -556,11 +506,6 @@
       "shiny": 61,
       "crafts": 48
     },
-    "hints": [
-      "A small object with a festive job.",
-      "It often hangs from a branch by a hook or loop.",
-      "A bauble or other decorative object hung on a Christmas tree."
-    ],
     "neighbors": {
       "tree ornament": 98,
       "christmas bauble": 98,
@@ -608,11 +553,6 @@
       "santa_team": 55,
       "smoke": 82
     },
-    "hints": [
-      "A part of a house that has a special Christmas reputation.",
-      "It leads upward from the fireplace.",
-      "The brick passage Santa famously climbs down."
-    ],
     "neighbors": {
       "flue": 98,
       "smokestack": 95,
@@ -657,11 +597,6 @@
       "spices": 47,
       "food": 40
     },
-    "hints": [
-      "A Christmas treat served in a cup.",
-      "It is creamy, rich and often topped with nutmeg.",
-      "A festive drink traditionally made with eggs, milk, cream and sugar."
-    ],
     "neighbors": {
       "egg punch": 98,
       "nog": 94,
@@ -711,11 +646,6 @@
       "striped": 84,
       "food": 40
     },
-    "hints": [
-      "A Christmas treat with a recognizable shape.",
-      "It usually wears red and white stripes.",
-      "A hook-shaped peppermint sweet you might hang on a tree."
-    ],
     "neighbors": {
       "peppermint cane": 98,
       "peppermint stick": 95,
@@ -770,11 +700,6 @@
       "gifts": 73,
       "clothing": 40
     },
-    "hints": [
-      "Tonight is someone's busiest night of the year.",
-      "A red suit, a white beard, and a very long delivery route.",
-      "The North Pole gift-giver who says HO HO HO."
-    ],
     "neighbors": {
       "saint nicolas": 98,
       "st nicolas": 98,
@@ -810,6 +735,2317 @@
       "winter": 17,
       "bell": 17,
       "wreath": 17
+    }
+  },
+  {
+    "day": 16,
+    "title": "Christmas Word 016",
+    "answer": "snowman",
+    "aliases": [
+      "snowmen",
+      "snow man",
+      "snow men"
+    ],
+    "groups": {
+      "snow": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "frosty": 98,
+      "snow sculpture": 95,
+      "snowball": 92,
+      "carrot": 89,
+      "coal": 86,
+      "snow": 83,
+      "top hat": 80,
+      "winter": 77,
+      "scarf": 74,
+      "ice": 71,
+      "blizzard": 68,
+      "sleigh": 65
+    }
+  },
+  {
+    "day": 17,
+    "title": "Christmas Word 017",
+    "answer": "present",
+    "aliases": [
+      "presents",
+      "gift",
+      "gifts",
+      "christmas present"
+    ],
+    "groups": {
+      "gifts": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "wrapped gift": 98,
+      "gift box": 95,
+      "package": 92,
+      "parcel": 89,
+      "surprise": 86,
+      "wrapping paper": 83,
+      "ribbon": 80,
+      "bow": 77,
+      "giving": 74,
+      "birthday": 71,
+      "box": 68,
+      "santa": 65
+    }
+  },
+  {
+    "day": 18,
+    "title": "Christmas Word 018",
+    "answer": "elf",
+    "aliases": [
+      "elves",
+      "christmas elf"
+    ],
+    "groups": {
+      "santa_team": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "santa helper": 98,
+      "workshop helper": 95,
+      "pointed ears": 92,
+      "toy maker": 89,
+      "north pole": 86,
+      "workshop": 83,
+      "santa": 80,
+      "toy": 77,
+      "tiny": 74,
+      "helper": 71,
+      "green": 68,
+      "magic": 65
+    }
+  },
+  {
+    "day": 19,
+    "title": "Christmas Word 019",
+    "answer": "angel",
+    "aliases": [
+      "angels",
+      "christmas angel"
+    ],
+    "groups": {
+      "nativity_story": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "heavenly messenger": 98,
+      "guardian angel": 95,
+      "wings": 92,
+      "halo": 89,
+      "heaven": 86,
+      "gabriel": 83,
+      "tree topper": 80,
+      "nativity": 77,
+      "choir": 74,
+      "star": 71,
+      "gold": 68,
+      "decoration": 65
+    }
+  },
+  {
+    "day": 20,
+    "title": "Christmas Word 020",
+    "answer": "star",
+    "aliases": [
+      "stars",
+      "christmas star"
+    ],
+    "groups": {
+      "tree_decor": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "star of bethlehem": 98,
+      "north star": 95,
+      "shooting star": 92,
+      "tree topper": 89,
+      "twinkle": 86,
+      "pointed": 83,
+      "sky": 80,
+      "sparkle": 77,
+      "light": 74,
+      "angel": 71,
+      "gold": 68,
+      "moon": 65
+    }
+  },
+  {
+    "day": 21,
+    "title": "Christmas Word 021",
+    "answer": "bell",
+    "aliases": [
+      "bells",
+      "christmas bell"
+    ],
+    "groups": {
+      "music": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "jingle bell": 98,
+      "sleigh bell": 95,
+      "ringing": 92,
+      "chime": 89,
+      "ding": 86,
+      "clapper": 83,
+      "jingle": 80,
+      "sound": 77,
+      "church": 74,
+      "carol": 71,
+      "music": 68,
+      "sleigh": 65
+    }
+  },
+  {
+    "day": 22,
+    "title": "Christmas Word 022",
+    "answer": "candle",
+    "aliases": [
+      "candles",
+      "christmas candle"
+    ],
+    "groups": {
+      "heat": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "wax": 98,
+      "wick": 95,
+      "candlelight": 92,
+      "flame": 89,
+      "lantern": 86,
+      "glow": 83,
+      "light": 80,
+      "scent": 77,
+      "fire": 74,
+      "warmth": 71,
+      "advent": 68,
+      "decoration": 65
+    }
+  },
+  {
+    "day": 23,
+    "title": "Christmas Word 023",
+    "answer": "holly",
+    "aliases": [
+      "hollies"
+    ],
+    "groups": {
+      "holiday_plants": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "holly bush": 98,
+      "red berries": 95,
+      "prickly leaves": 92,
+      "evergreen shrub": 89,
+      "berries": 86,
+      "leaf": 83,
+      "greenery": 80,
+      "mistletoe": 77,
+      "wreath": 74,
+      "ivy": 71,
+      "plant": 68,
+      "decoration": 65
+    }
+  },
+  {
+    "day": 24,
+    "title": "Christmas Word 024",
+    "answer": "garland",
+    "aliases": [
+      "garlands",
+      "christmas garland"
+    ],
+    "groups": {
+      "decorations": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "festoon": 98,
+      "swag": 95,
+      "greenery": 92,
+      "evergreen branches": 89,
+      "draped decoration": 86,
+      "wreath": 83,
+      "tinsel": 80,
+      "ribbon": 77,
+      "pine": 74,
+      "mantel": 71,
+      "decorations": 68,
+      "tree": 65
+    }
+  },
+  {
+    "day": 25,
+    "title": "Christmas Word 025",
+    "answer": "snow globe",
+    "aliases": [
+      "snow globes",
+      "snowglobe",
+      "snowglobes"
+    ],
+    "groups": {
+      "tree_decor": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "glass dome": 98,
+      "water globe": 95,
+      "shaking": 92,
+      "miniature scene": 89,
+      "glass": 86,
+      "snow": 83,
+      "souvenir": 80,
+      "ornament": 77,
+      "glitter": 74,
+      "snowman": 71,
+      "winter": 68,
+      "toy": 65
+    }
+  },
+  {
+    "day": 26,
+    "title": "Christmas Word 026",
+    "answer": "icicle",
+    "aliases": [
+      "icicles"
+    ],
+    "groups": {
+      "ice": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "hanging ice": 98,
+      "frozen drip": 95,
+      "ice spike": 92,
+      "dripping": 89,
+      "ice": 86,
+      "frost": 83,
+      "roof": 80,
+      "frozen": 77,
+      "winter": 74,
+      "snowflake": 71,
+      "cold": 68,
+      "water": 65
+    }
+  },
+  {
+    "day": 27,
+    "title": "Christmas Word 027",
+    "answer": "fireplace",
+    "aliases": [
+      "fireplaces",
+      "fire place"
+    ],
+    "groups": {
+      "fireplace": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "hearth": 98,
+      "wood stove": 95,
+      "fire grate": 92,
+      "firewood": 89,
+      "embers": 86,
+      "chimney": 83,
+      "mantel": 80,
+      "log": 77,
+      "fire": 74,
+      "warmth": 71,
+      "stocking": 68,
+      "house": 65
+    }
+  },
+  {
+    "day": 28,
+    "title": "Christmas Word 028",
+    "answer": "ribbon",
+    "aliases": [
+      "ribbons",
+      "christmas ribbon"
+    ],
+    "groups": {
+      "decorations": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "gift ribbon": 98,
+      "satin": 95,
+      "strip of fabric": 92,
+      "bow": 89,
+      "curling": 86,
+      "wrapping paper": 83,
+      "gift wrap": 80,
+      "silk": 77,
+      "decoration": 74,
+      "present": 71,
+      "tinsel": 68,
+      "craft": 65
+    }
+  },
+  {
+    "day": 29,
+    "title": "Christmas Word 029",
+    "answer": "bow",
+    "aliases": [
+      "bows",
+      "gift bow",
+      "christmas bow"
+    ],
+    "groups": {
+      "gifts": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "ribbon knot": 98,
+      "ribbon loops": 95,
+      "tied ribbon": 92,
+      "knot": 89,
+      "ribbon": 86,
+      "wrapping paper": 83,
+      "gift wrap": 80,
+      "present": 77,
+      "red": 74,
+      "decoration": 71,
+      "wreath": 68,
+      "parcel": 65
+    }
+  },
+  {
+    "day": 30,
+    "title": "Christmas Word 030",
+    "answer": "wrapping paper",
+    "aliases": [
+      "gift wrap",
+      "gift wrapping",
+      "christmas wrapping paper"
+    ],
+    "groups": {
+      "gifts": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "gift paper": 98,
+      "patterned paper": 95,
+      "wrapping": 92,
+      "tissue paper": 89,
+      "paper": 86,
+      "tape": 83,
+      "scissors": 80,
+      "ribbon": 77,
+      "bow": 74,
+      "present": 71,
+      "package": 68,
+      "box": 65
+    }
+  },
+  {
+    "day": 31,
+    "title": "Christmas Word 031",
+    "answer": "christmas tree",
+    "aliases": [
+      "christmas trees",
+      "christmastree",
+      "christmastrees"
+    ],
+    "groups": {
+      "tree_decor": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "decorated tree": 98,
+      "fir tree": 95,
+      "evergreen tree": 92,
+      "pine tree": 89,
+      "spruce": 86,
+      "fir": 83,
+      "pine": 80,
+      "tree topper": 77,
+      "ornaments": 74,
+      "lights": 71,
+      "tinsel": 68,
+      "presents": 65
+    }
+  },
+  {
+    "day": 32,
+    "title": "Christmas Word 032",
+    "answer": "christmas lights",
+    "aliases": [
+      "christmas light",
+      "christmaslights",
+      "fairy lights",
+      "string lights"
+    ],
+    "groups": {
+      "shiny": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "twinkle lights": 98,
+      "light string": 95,
+      "bulbs": 92,
+      "glowing": 89,
+      "illuminations": 86,
+      "twinkling": 83,
+      "electric": 80,
+      "colorful": 77,
+      "tree": 74,
+      "decoration": 71,
+      "star": 68,
+      "tinsel": 65
+    }
+  },
+  {
+    "day": 33,
+    "title": "Christmas Word 033",
+    "answer": "advent calendar",
+    "aliases": [
+      "advent calendars"
+    ],
+    "groups": {
+      "traditions": 24
+    },
+    "neighbors": {
+      "countdown calendar": 98,
+      "calendar doors": 95,
+      "chocolate calendar": 92,
+      "countdown": 89,
+      "december": 86,
+      "calendar": 83,
+      "little doors": 80,
+      "surprises": 77,
+      "chocolate": 74,
+      "christmas eve": 71,
+      "gift": 68,
+      "tradition": 65
+    }
+  },
+  {
+    "day": 34,
+    "title": "Christmas Word 034",
+    "answer": "nativity",
+    "aliases": [
+      "nativity scene",
+      "nativity scenes",
+      "creche"
+    ],
+    "groups": {
+      "nativity_story": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "birth of jesus": 98,
+      "holy family": 95,
+      "manger scene": 92,
+      "stable": 89,
+      "manger": 86,
+      "mary": 83,
+      "joseph": 80,
+      "baby jesus": 77,
+      "shepherd": 74,
+      "bethlehem": 71,
+      "angel": 68,
+      "christmas": 65
+    }
+  },
+  {
+    "day": 35,
+    "title": "Christmas Word 035",
+    "answer": "manger",
+    "aliases": [
+      "mangers"
+    ],
+    "groups": {
+      "nativity_story": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "feeding trough": 98,
+      "trough": 95,
+      "crib": 92,
+      "hay": 89,
+      "stable": 86,
+      "baby jesus": 83,
+      "nativity": 80,
+      "bethlehem": 77,
+      "straw": 74,
+      "mary": 71,
+      "joseph": 68,
+      "barn": 65
+    }
+  },
+  {
+    "day": 36,
+    "title": "Christmas Word 036",
+    "answer": "wise men",
+    "aliases": [
+      "three wise men",
+      "magi",
+      "three kings"
+    ],
+    "groups": {
+      "nativity_story": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "visitors from the east": 98,
+      "gold frankincense myrrh": 95,
+      "gifts for jesus": 92,
+      "kings": 89,
+      "bethlehem star": 86,
+      "frankincense": 83,
+      "myrrh": 80,
+      "gold": 77,
+      "nativity": 74,
+      "camel": 71,
+      "bethlehem": 68,
+      "journey": 65
+    }
+  },
+  {
+    "day": 37,
+    "title": "Christmas Word 037",
+    "answer": "shepherd",
+    "aliases": [
+      "shepherds"
+    ],
+    "groups": {
+      "nativity_story": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "sheep keeper": 98,
+      "flock keeper": 95,
+      "sheep": 92,
+      "flock": 89,
+      "crook": 86,
+      "pasture": 83,
+      "lamb": 80,
+      "nativity": 77,
+      "angel": 74,
+      "field": 71,
+      "staff": 68,
+      "bethlehem": 65
+    }
+  },
+  {
+    "day": 38,
+    "title": "Christmas Word 038",
+    "answer": "frankincense",
+    "aliases": [
+      "olibanum"
+    ],
+    "groups": {
+      "nativity_story": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "incense resin": 98,
+      "incense": 95,
+      "resin": 92,
+      "aromatic": 89,
+      "boswellia": 86,
+      "wise men": 83,
+      "myrrh": 80,
+      "gold": 77,
+      "nativity": 74,
+      "scent": 71,
+      "church": 68,
+      "gift": 65
+    }
+  },
+  {
+    "day": 39,
+    "title": "Christmas Word 039",
+    "answer": "myrrh",
+    "aliases": [
+      "myrrhs"
+    ],
+    "groups": {
+      "nativity_story": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "aromatic resin": 98,
+      "commiphora": 95,
+      "resin": 92,
+      "incense": 89,
+      "perfume": 86,
+      "wise men": 83,
+      "frankincense": 80,
+      "gold": 77,
+      "nativity": 74,
+      "spice": 71,
+      "gift": 68,
+      "scent": 65
+    }
+  },
+  {
+    "day": 40,
+    "title": "Christmas Word 040",
+    "answer": "bethlehem",
+    "aliases": [
+      "beth lehem"
+    ],
+    "groups": {
+      "nativity_story": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "birthplace of jesus": 98,
+      "city of david": 95,
+      "nativity town": 92,
+      "manger": 89,
+      "stable": 86,
+      "jesus": 83,
+      "mary": 80,
+      "joseph": 77,
+      "wise men": 74,
+      "star": 71,
+      "town": 68,
+      "christmas": 65
+    }
+  },
+  {
+    "day": 41,
+    "title": "Christmas Word 041",
+    "answer": "north pole",
+    "aliases": [
+      "northpole"
+    ],
+    "groups": {
+      "santa_team": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "santa home": 98,
+      "arctic workshop": 95,
+      "arctic": 92,
+      "santa workshop": 89,
+      "santa": 86,
+      "elves": 83,
+      "reindeer": 80,
+      "snow": 77,
+      "ice": 74,
+      "lapland": 71,
+      "workshop": 68,
+      "winter": 65
+    }
+  },
+  {
+    "day": 42,
+    "title": "Christmas Word 042",
+    "answer": "workshop",
+    "aliases": [
+      "workshops",
+      "santa workshop",
+      "santas workshop"
+    ],
+    "groups": {
+      "santa_team": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "toy factory": 98,
+      "toy workshop": 95,
+      "toy making": 92,
+      "workbench": 89,
+      "elves": 86,
+      "tools": 83,
+      "north pole": 80,
+      "santa": 77,
+      "toy": 74,
+      "factory": 71,
+      "wood": 68,
+      "gifts": 65
+    }
+  },
+  {
+    "day": 43,
+    "title": "Christmas Word 043",
+    "answer": "toy",
+    "aliases": [
+      "toys",
+      "plaything",
+      "playthings"
+    ],
+    "groups": {
+      "toys": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "toy box": 98,
+      "playtime": 95,
+      "doll": 92,
+      "teddy bear": 89,
+      "action figure": 86,
+      "building blocks": 83,
+      "toy train": 80,
+      "game": 77,
+      "child": 74,
+      "gift": 71,
+      "workshop": 68,
+      "fun": 65
+    }
+  },
+  {
+    "day": 44,
+    "title": "Christmas Word 044",
+    "answer": "teddy bear",
+    "aliases": [
+      "teddy bears",
+      "teddybear",
+      "teddybears",
+      "teddy"
+    ],
+    "groups": {
+      "toys": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "stuffed bear": 98,
+      "plush bear": 95,
+      "cuddly toy": 92,
+      "stuffed animal": 89,
+      "plush": 86,
+      "bear": 83,
+      "cuddle": 80,
+      "soft": 77,
+      "toy": 74,
+      "gift": 71,
+      "child": 68,
+      "doll": 65
+    }
+  },
+  {
+    "day": 45,
+    "title": "Christmas Word 045",
+    "answer": "toy train",
+    "aliases": [
+      "toy trains",
+      "train set",
+      "model train"
+    ],
+    "groups": {
+      "toys": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "model railway": 98,
+      "toy railway": 95,
+      "electric train": 92,
+      "railroad set": 89,
+      "tracks": 86,
+      "locomotive": 83,
+      "carriages": 80,
+      "train": 77,
+      "toy": 74,
+      "christmas tree": 71,
+      "gift": 68,
+      "child": 65
+    }
+  },
+  {
+    "day": 46,
+    "title": "Christmas Word 046",
+    "answer": "rocking horse",
+    "aliases": [
+      "rocking horses"
+    ],
+    "groups": {
+      "toys": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "wooden rocking horse": 98,
+      "ride on horse": 95,
+      "rockers": 92,
+      "wooden horse": 89,
+      "saddle": 86,
+      "pony": 83,
+      "horse": 80,
+      "toy": 77,
+      "wood": 74,
+      "nursery": 71,
+      "gift": 68,
+      "child": 65
+    }
+  },
+  {
+    "day": 47,
+    "title": "Christmas Word 047",
+    "answer": "doll",
+    "aliases": [
+      "dolls",
+      "baby doll",
+      "toy doll"
+    ],
+    "groups": {
+      "toys": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "dollhouse": 98,
+      "rag doll": 95,
+      "porcelain doll": 92,
+      "barbie": 89,
+      "miniature person": 86,
+      "puppet": 83,
+      "toy": 80,
+      "dress": 77,
+      "plaything": 74,
+      "gift": 71,
+      "child": 68,
+      "teddy bear": 65
+    }
+  },
+  {
+    "day": 48,
+    "title": "Christmas Word 048",
+    "answer": "drum",
+    "aliases": [
+      "drums",
+      "christmas drum"
+    ],
+    "groups": {
+      "music": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "snare drum": 98,
+      "little drummer boy": 95,
+      "drumstick": 92,
+      "percussion": 89,
+      "drumming": 86,
+      "rhythm": 83,
+      "beat": 80,
+      "marching": 77,
+      "instrument": 74,
+      "music": 71,
+      "toy soldier": 68,
+      "carol": 65
+    }
+  },
+  {
+    "day": 49,
+    "title": "Christmas Word 049",
+    "answer": "trumpet",
+    "aliases": [
+      "trumpets"
+    ],
+    "groups": {
+      "music": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "brass horn": 98,
+      "bugle": 95,
+      "brass instrument": 92,
+      "fanfare": 89,
+      "horn": 86,
+      "mouthpiece": 83,
+      "valve": 80,
+      "orchestra": 77,
+      "music": 74,
+      "instrument": 71,
+      "carol": 68,
+      "angel": 65
+    }
+  },
+  {
+    "day": 50,
+    "title": "Christmas Word 050",
+    "answer": "choir",
+    "aliases": [
+      "choirs",
+      "chorus"
+    ],
+    "groups": {
+      "voices": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "singing group": 98,
+      "choral ensemble": 95,
+      "choral": 92,
+      "singers": 89,
+      "harmony": 86,
+      "singing": 83,
+      "voices": 80,
+      "carol": 77,
+      "church": 74,
+      "music": 71,
+      "hymn": 68,
+      "concert": 65
+    }
+  },
+  {
+    "day": 51,
+    "title": "Christmas Word 051",
+    "answer": "snowball",
+    "aliases": [
+      "snowballs",
+      "snow ball",
+      "snow balls"
+    ],
+    "groups": {
+      "snow": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "packed snow": 98,
+      "snow fight": 95,
+      "snowball fight": 92,
+      "snow sphere": 89,
+      "snow": 86,
+      "throwing": 83,
+      "round": 80,
+      "snowman": 77,
+      "winter": 74,
+      "ice": 71,
+      "cold": 68,
+      "glove": 65
+    }
+  },
+  {
+    "day": 52,
+    "title": "Christmas Word 052",
+    "answer": "blizzard",
+    "aliases": [
+      "blizzards"
+    ],
+    "groups": {
+      "weather": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "severe snowstorm": 98,
+      "snow storm": 95,
+      "snowstorm": 92,
+      "whiteout": 89,
+      "blowing snow": 86,
+      "heavy snowfall": 83,
+      "strong wind": 80,
+      "winter storm": 77,
+      "snow": 74,
+      "cold": 71,
+      "ice": 68,
+      "weather": 65
+    }
+  },
+  {
+    "day": 53,
+    "title": "Christmas Word 053",
+    "answer": "frost",
+    "aliases": [
+      "frosts",
+      "hoarfrost"
+    ],
+    "groups": {
+      "ice": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "frozen dew": 98,
+      "rime": 95,
+      "ice coating": 92,
+      "frost crystals": 89,
+      "frosty window": 86,
+      "freezing": 83,
+      "ice": 80,
+      "cold": 77,
+      "winter": 74,
+      "snowflake": 71,
+      "weather": 68,
+      "white": 65
+    }
+  },
+  {
+    "day": 54,
+    "title": "Christmas Word 054",
+    "answer": "snow angel",
+    "aliases": [
+      "snow angels",
+      "snowangel",
+      "snowangels"
+    ],
+    "groups": {
+      "snow": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "angel in snow": 98,
+      "snow imprint": 95,
+      "arm and leg": 92,
+      "snow shape": 89,
+      "lying in snow": 86,
+      "wings": 83,
+      "snow": 80,
+      "winter": 77,
+      "playing": 74,
+      "angel": 71,
+      "cold": 68,
+      "outdoors": 65
+    }
+  },
+  {
+    "day": 55,
+    "title": "Christmas Word 055",
+    "answer": "earmuffs",
+    "aliases": [
+      "earmuff",
+      "ear muffs",
+      "ear muff"
+    ],
+    "groups": {
+      "winter_wear": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "ear warmers": 98,
+      "warm ears": 95,
+      "ear covers": 92,
+      "fluffy band": 89,
+      "winter headwear": 86,
+      "hat": 83,
+      "cold": 80,
+      "fur": 77,
+      "warm": 74,
+      "scarf": 71,
+      "snow": 68,
+      "coat": 65
+    }
+  },
+  {
+    "day": 56,
+    "title": "Christmas Word 056",
+    "answer": "mittens",
+    "aliases": [
+      "mitten"
+    ],
+    "groups": {
+      "winter_wear": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "fingerless divisions": 98,
+      "hand warmers": 95,
+      "winter gloves": 92,
+      "gloves": 89,
+      "knitted gloves": 86,
+      "thumb": 83,
+      "wool": 80,
+      "hands": 77,
+      "warm": 74,
+      "scarf": 71,
+      "snow": 68,
+      "coat": 65
+    }
+  },
+  {
+    "day": 57,
+    "title": "Christmas Word 057",
+    "answer": "scarf",
+    "aliases": [
+      "scarves",
+      "scarfs"
+    ],
+    "groups": {
+      "winter_wear": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "neck warmer": 98,
+      "muffler": 95,
+      "knitted scarf": 92,
+      "neckwear": 89,
+      "wool": 86,
+      "wrap": 83,
+      "warm": 80,
+      "coat": 77,
+      "snowman": 74,
+      "mitten": 71,
+      "winter": 68,
+      "clothing": 65
+    }
+  },
+  {
+    "day": 58,
+    "title": "Christmas Word 058",
+    "answer": "boots",
+    "aliases": [
+      "boot",
+      "winter boots",
+      "snow boots"
+    ],
+    "groups": {
+      "winter_wear": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "winter footwear": 98,
+      "snow footwear": 95,
+      "bootlace": 92,
+      "waterproof shoes": 89,
+      "footwear": 86,
+      "shoe": 83,
+      "leather": 80,
+      "snow": 77,
+      "feet": 74,
+      "warm": 71,
+      "winter": 68,
+      "stocking": 65
+    }
+  },
+  {
+    "day": 59,
+    "title": "Christmas Word 059",
+    "answer": "pajamas",
+    "aliases": [
+      "pyjamas",
+      "pajama",
+      "pyjama",
+      "pjs"
+    ],
+    "groups": {
+      "clothing": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "sleepwear": 98,
+      "nightclothes": 95,
+      "bedtime clothes": 92,
+      "matching family": 89,
+      "flannel": 86,
+      "sleeping": 83,
+      "cozy": 80,
+      "christmas eve": 77,
+      "bed": 74,
+      "blanket": 71,
+      "clothing": 68,
+      "warm": 65
+    }
+  },
+  {
+    "day": 60,
+    "title": "Christmas Word 060",
+    "answer": "sweater",
+    "aliases": [
+      "sweaters",
+      "jumper",
+      "christmas sweater"
+    ],
+    "groups": {
+      "winter_wear": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "ugly christmas sweater": 98,
+      "knitted jumper": 95,
+      "knitwear": 92,
+      "pullover": 89,
+      "wool": 86,
+      "knitting": 83,
+      "warm": 80,
+      "clothing": 77,
+      "pattern": 74,
+      "snowflake": 71,
+      "coat": 68,
+      "winter": 65
+    }
+  },
+  {
+    "day": 61,
+    "title": "Christmas Word 061",
+    "answer": "blanket",
+    "aliases": [
+      "blankets",
+      "throw blanket"
+    ],
+    "groups": {
+      "fabric": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "warm cover": 98,
+      "fleece throw": 95,
+      "quilt": 92,
+      "comforter": 89,
+      "throw": 86,
+      "fleece": 83,
+      "cozy": 80,
+      "bed": 77,
+      "warmth": 74,
+      "sofa": 71,
+      "winter": 68,
+      "fabric": 65
+    }
+  },
+  {
+    "day": 62,
+    "title": "Christmas Word 062",
+    "answer": "hot chocolate",
+    "aliases": [
+      "hot cocoa",
+      "hotchocolate"
+    ],
+    "groups": {
+      "holiday_drinks": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "warm chocolate drink": 98,
+      "chocolate drink": 95,
+      "cocoa": 92,
+      "marshmallows": 89,
+      "cocoa powder": 86,
+      "whipped cream": 83,
+      "warm milk": 80,
+      "mug": 77,
+      "chocolate": 74,
+      "drink": 71,
+      "eggnog": 68,
+      "winter": 65
+    }
+  },
+  {
+    "day": 63,
+    "title": "Christmas Word 063",
+    "answer": "marshmallow",
+    "aliases": [
+      "marshmallows"
+    ],
+    "groups": {
+      "sweets": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "fluffy candy": 98,
+      "soft white sweet": 95,
+      "toasted marshmallow": 92,
+      "smores": 89,
+      "sugar foam": 86,
+      "hot chocolate": 83,
+      "cocoa": 80,
+      "sweet": 77,
+      "white": 74,
+      "soft": 71,
+      "dessert": 68,
+      "candy": 65
+    }
+  },
+  {
+    "day": 64,
+    "title": "Christmas Word 064",
+    "answer": "peppermint",
+    "aliases": [
+      "peppermints",
+      "pepper mint"
+    ],
+    "groups": {
+      "peppermint": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "mint flavor": 98,
+      "mint leaf": 95,
+      "mint oil": 92,
+      "mint": 89,
+      "mint candy": 86,
+      "candy cane": 83,
+      "menthol": 80,
+      "spearmint": 77,
+      "red and white": 74,
+      "sweet": 71,
+      "fresh": 68,
+      "candy": 65
+    }
+  },
+  {
+    "day": 65,
+    "title": "Christmas Word 065",
+    "answer": "chestnut",
+    "aliases": [
+      "chestnuts"
+    ],
+    "groups": {
+      "nuts": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "roasted chestnuts": 98,
+      "roasting chestnut": 95,
+      "chestnut shell": 92,
+      "open fire": 89,
+      "nut": 86,
+      "shell": 83,
+      "roasted": 80,
+      "fireplace": 77,
+      "winter snack": 74,
+      "brown": 71,
+      "food": 68,
+      "carol": 65
+    }
+  },
+  {
+    "day": 66,
+    "title": "Christmas Word 066",
+    "answer": "cranberry",
+    "aliases": [
+      "cranberries"
+    ],
+    "groups": {
+      "christmas_dinner": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "cranberry sauce": 98,
+      "cranberry juice": 95,
+      "red berry": 92,
+      "tart berry": 89,
+      "berry": 86,
+      "sauce": 83,
+      "turkey": 80,
+      "christmas dinner": 77,
+      "fruit": 74,
+      "red": 71,
+      "food": 68,
+      "juice": 65
+    }
+  },
+  {
+    "day": 67,
+    "title": "Christmas Word 067",
+    "answer": "fruitcake",
+    "aliases": [
+      "fruitcakes",
+      "fruit cake",
+      "fruit cakes"
+    ],
+    "groups": {
+      "baking": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "christmas cake": 98,
+      "candied fruit cake": 95,
+      "dense cake": 92,
+      "dried fruit": 89,
+      "raisins": 86,
+      "currants": 83,
+      "cake": 80,
+      "nuts": 77,
+      "baking": 74,
+      "dessert": 71,
+      "spice": 68,
+      "food": 65
+    }
+  },
+  {
+    "day": 68,
+    "title": "Christmas Word 068",
+    "answer": "christmas pudding",
+    "aliases": [
+      "christmas puddings",
+      "plum pudding",
+      "figgy pudding"
+    ],
+    "groups": {
+      "baking": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "steamed pudding": 98,
+      "christmas dessert": 95,
+      "suet pudding": 92,
+      "dried fruit": 89,
+      "brandy sauce": 86,
+      "raisins": 83,
+      "pudding": 80,
+      "dessert": 77,
+      "fruitcake": 74,
+      "spice": 71,
+      "food": 68,
+      "christmas dinner": 65
+    }
+  },
+  {
+    "day": 69,
+    "title": "Christmas Word 069",
+    "answer": "mince pie",
+    "aliases": [
+      "mince pies",
+      "mincepie",
+      "mincepies"
+    ],
+    "groups": {
+      "baking": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "mincemeat pie": 98,
+      "mincemeat": 95,
+      "spiced fruit pie": 92,
+      "small pastry": 89,
+      "dried fruit": 86,
+      "pastry": 83,
+      "pie": 80,
+      "raisins": 77,
+      "dessert": 74,
+      "baking": 71,
+      "sweet": 68,
+      "christmas": 65
+    }
+  },
+  {
+    "day": 70,
+    "title": "Christmas Word 070",
+    "answer": "shortbread",
+    "aliases": [
+      "shortbreads",
+      "short bread"
+    ],
+    "groups": {
+      "baking": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "butter biscuit": 98,
+      "scottish biscuit": 95,
+      "buttery cookie": 92,
+      "butter": 89,
+      "biscuit": 86,
+      "cookie": 83,
+      "flour": 80,
+      "sugar": 77,
+      "baking": 74,
+      "dessert": 71,
+      "gingerbread": 68,
+      "sweet": 65
+    }
+  },
+  {
+    "day": 71,
+    "title": "Christmas Word 071",
+    "answer": "sugar cookie",
+    "aliases": [
+      "sugar cookies",
+      "sugarcookie",
+      "sugarcookies"
+    ],
+    "groups": {
+      "baking": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "iced cookie": 98,
+      "decorated cookie": 95,
+      "cutout cookie": 92,
+      "frosted cookie": 89,
+      "cookie": 86,
+      "icing": 83,
+      "frosting": 80,
+      "sprinkles": 77,
+      "sugar": 74,
+      "baking": 71,
+      "sweet": 68,
+      "gingerbread": 65
+    }
+  },
+  {
+    "day": 72,
+    "title": "Christmas Word 072",
+    "answer": "cinnamon",
+    "aliases": [
+      "cinnamons"
+    ],
+    "groups": {
+      "spices": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "cinnamon stick": 98,
+      "cinnamon bark": 95,
+      "sweet spice": 92,
+      "spice bark": 89,
+      "ground spice": 86,
+      "gingerbread": 83,
+      "mulled cider": 80,
+      "spice": 77,
+      "nutmeg": 74,
+      "baking": 71,
+      "warm": 68,
+      "food": 65
+    }
+  },
+  {
+    "day": 73,
+    "title": "Christmas Word 073",
+    "answer": "nutmeg",
+    "aliases": [
+      "nutmegs"
+    ],
+    "groups": {
+      "spices": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "grated nutmeg": 98,
+      "warm spice": 95,
+      "spice seed": 92,
+      "ground spice": 89,
+      "eggnog": 86,
+      "pudding": 83,
+      "cinnamon": 80,
+      "clove": 77,
+      "baking": 74,
+      "spice": 71,
+      "food": 68,
+      "aromatic": 65
+    }
+  },
+  {
+    "day": 74,
+    "title": "Christmas Word 074",
+    "answer": "clove",
+    "aliases": [
+      "cloves"
+    ],
+    "groups": {
+      "spices": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "clove bud": 98,
+      "dried flower bud": 95,
+      "aromatic spice": 92,
+      "whole spice": 89,
+      "spiced orange": 86,
+      "mulled cider": 83,
+      "cinnamon": 80,
+      "nutmeg": 77,
+      "spice": 74,
+      "baking": 71,
+      "scent": 68,
+      "food": 65
+    }
+  },
+  {
+    "day": 75,
+    "title": "Christmas Word 075",
+    "answer": "mulled cider",
+    "aliases": [
+      "mulled apple cider",
+      "spiced cider",
+      "warm cider"
+    ],
+    "groups": {
+      "holiday_drinks": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "hot apple cider": 98,
+      "heated cider": 95,
+      "spiced apple drink": 92,
+      "apple cider": 89,
+      "cider": 86,
+      "apple": 83,
+      "cinnamon": 80,
+      "clove": 77,
+      "warm drink": 74,
+      "wassail": 71,
+      "beverage": 68,
+      "christmas": 65
+    }
+  },
+  {
+    "day": 76,
+    "title": "Christmas Word 076",
+    "answer": "turkey",
+    "aliases": [
+      "turkeys",
+      "roast turkey"
+    ],
+    "groups": {
+      "christmas_dinner": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "roasted bird": 98,
+      "holiday bird": 95,
+      "turkey dinner": 92,
+      "poultry": 89,
+      "drumstick": 86,
+      "stuffing": 83,
+      "gravy": 80,
+      "cranberry sauce": 77,
+      "roast": 74,
+      "christmas dinner": 71,
+      "bird": 68,
+      "food": 65
+    }
+  },
+  {
+    "day": 77,
+    "title": "Christmas Word 077",
+    "answer": "ham",
+    "aliases": [
+      "hams",
+      "christmas ham",
+      "roast ham"
+    ],
+    "groups": {
+      "christmas_dinner": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "glazed ham": 98,
+      "honey baked ham": 95,
+      "pork roast": 92,
+      "cured pork": 89,
+      "gammon": 86,
+      "pork": 83,
+      "roast": 80,
+      "christmas dinner": 77,
+      "meat": 74,
+      "clove": 71,
+      "turkey": 68,
+      "food": 65
+    }
+  },
+  {
+    "day": 78,
+    "title": "Christmas Word 078",
+    "answer": "stuffing",
+    "aliases": [
+      "dressings",
+      "bread stuffing"
+    ],
+    "groups": {
+      "christmas_dinner": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "savory bread mixture": 98,
+      "sage stuffing": 95,
+      "turkey filling": 92,
+      "dressing": 89,
+      "bread cubes": 86,
+      "sage": 83,
+      "turkey": 80,
+      "herbs": 77,
+      "gravy": 74,
+      "christmas dinner": 71,
+      "side dish": 68,
+      "food": 65
+    }
+  },
+  {
+    "day": 79,
+    "title": "Christmas Word 079",
+    "answer": "gravy",
+    "aliases": [
+      "gravies"
+    ],
+    "groups": {
+      "christmas_dinner": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "roast drippings": 98,
+      "meat sauce": 95,
+      "brown sauce": 92,
+      "pan sauce": 89,
+      "sauce": 86,
+      "roast": 83,
+      "turkey": 80,
+      "potato": 77,
+      "stuffing": 74,
+      "christmas dinner": 71,
+      "dinner": 68,
+      "food": 65
+    }
+  },
+  {
+    "day": 80,
+    "title": "Christmas Word 080",
+    "answer": "brussels sprouts",
+    "aliases": [
+      "brussel sprouts",
+      "brussels sprout",
+      "brussel sprout"
+    ],
+    "groups": {
+      "christmas_dinner": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "miniature cabbages": 98,
+      "small cabbages": 95,
+      "roasted sprouts": 92,
+      "sprouts": 89,
+      "green vegetable": 86,
+      "cabbage": 83,
+      "vegetable": 80,
+      "christmas dinner": 77,
+      "side dish": 74,
+      "green": 71,
+      "roast": 68,
+      "food": 65
+    }
+  },
+  {
+    "day": 81,
+    "title": "Christmas Word 081",
+    "answer": "cookie cutter",
+    "aliases": [
+      "cookie cutters",
+      "biscuit cutter"
+    ],
+    "groups": {
+      "baking_tools": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "shaped baking cutter": 98,
+      "biscuit mold": 95,
+      "cookie mold": 92,
+      "cutout shape": 89,
+      "baking shape": 86,
+      "gingerbread man": 83,
+      "dough": 80,
+      "cookie": 77,
+      "metal": 74,
+      "baking": 71,
+      "star": 68,
+      "kitchen": 65
+    }
+  },
+  {
+    "day": 82,
+    "title": "Christmas Word 082",
+    "answer": "baking tray",
+    "aliases": [
+      "baking trays",
+      "baking sheet",
+      "cookie sheet"
+    ],
+    "groups": {
+      "baking_tools": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "oven tray": 98,
+      "sheet pan": 95,
+      "metal baking pan": 92,
+      "baking pan": 89,
+      "tray": 86,
+      "oven": 83,
+      "cookies": 80,
+      "baking": 77,
+      "metal": 74,
+      "kitchen": 71,
+      "gingerbread": 68,
+      "food": 65
+    }
+  },
+  {
+    "day": 83,
+    "title": "Christmas Word 083",
+    "answer": "rolling pin",
+    "aliases": [
+      "rolling pins",
+      "rollingpin"
+    ],
+    "groups": {
+      "baking_tools": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "dough roller": 98,
+      "pastry roller": 95,
+      "wooden roller": 92,
+      "rolling dough": 89,
+      "pastry tool": 86,
+      "dough": 83,
+      "wood": 80,
+      "baking": 77,
+      "cookie": 74,
+      "flour": 71,
+      "kitchen": 68,
+      "gingerbread": 65
+    }
+  },
+  {
+    "day": 84,
+    "title": "Christmas Word 084",
+    "answer": "wish list",
+    "aliases": [
+      "wishlist",
+      "wish lists",
+      "wishlists",
+      "christmas list"
+    ],
+    "groups": {
+      "santa_post": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "list for santa": 98,
+      "gift wishes": 95,
+      "wanted presents": 92,
+      "gift list": 89,
+      "wishes": 86,
+      "santa letter": 83,
+      "presents": 80,
+      "paper": 77,
+      "santa": 74,
+      "toy": 71,
+      "writing": 68,
+      "gift": 65
+    }
+  },
+  {
+    "day": 85,
+    "title": "Christmas Word 085",
+    "answer": "letter",
+    "aliases": [
+      "letters",
+      "letter to santa",
+      "santa letter"
+    ],
+    "groups": {
+      "santa_post": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "written message": 98,
+      "dear santa": 95,
+      "handwritten note": 92,
+      "note": 89,
+      "envelope": 86,
+      "wish list": 83,
+      "writing": 80,
+      "mail": 77,
+      "paper": 74,
+      "stamp": 71,
+      "santa": 68,
+      "gift": 65
+    }
+  },
+  {
+    "day": 86,
+    "title": "Christmas Word 086",
+    "answer": "stamp",
+    "aliases": [
+      "stamps",
+      "postage stamp"
+    ],
+    "groups": {
+      "santa_post": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "postage": 98,
+      "mail stamp": 95,
+      "sticky postage": 92,
+      "postal label": 89,
+      "postmark": 86,
+      "envelope": 83,
+      "letter": 80,
+      "mail": 77,
+      "post office": 74,
+      "paper": 71,
+      "delivery": 68,
+      "santa": 65
+    }
+  },
+  {
+    "day": 87,
+    "title": "Christmas Word 087",
+    "answer": "mailbox",
+    "aliases": [
+      "mailboxes",
+      "mail box",
+      "letterbox"
+    ],
+    "groups": {
+      "santa_post": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "post box": 98,
+      "mail container": 95,
+      "postal box": 92,
+      "mail slot": 89,
+      "mail": 86,
+      "letter": 83,
+      "post office": 80,
+      "delivery": 77,
+      "stamp": 74,
+      "santa": 71,
+      "house": 68
+    }
+  },
+  {
+    "day": 88,
+    "title": "Christmas Word 088",
+    "answer": "sack",
+    "aliases": [
+      "sacks",
+      "santa sack",
+      "santas sack"
+    ],
+    "groups": {
+      "gifts": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "gift sack": 98,
+      "toy sack": 95,
+      "large bag": 92,
+      "cloth bag": 89,
+      "bag": 86,
+      "presents": 83,
+      "santa": 80,
+      "toys": 77,
+      "carrying": 74,
+      "fabric": 71,
+      "stocking": 68,
+      "delivery": 65
+    }
+  },
+  {
+    "day": 89,
+    "title": "Christmas Word 089",
+    "answer": "coal",
+    "aliases": [
+      "coals",
+      "lump of coal"
+    ],
+    "groups": {
+      "fireplace": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "black coal": 98,
+      "coal lump": 95,
+      "black fuel": 92,
+      "naughty stocking": 89,
+      "charcoal": 86,
+      "fuel": 83,
+      "black": 80,
+      "fire": 77,
+      "stocking": 74,
+      "naughty list": 71,
+      "santa": 68,
+      "winter": 65
+    }
+  },
+  {
+    "day": 90,
+    "title": "Christmas Word 090",
+    "answer": "naughty list",
+    "aliases": [
+      "naughty lists",
+      "naughtylist"
+    ],
+    "groups": {
+      "santa_team": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "bad list": 98,
+      "santa naughty list": 95,
+      "misbehaving": 92,
+      "naughty": 89,
+      "bad behavior": 86,
+      "coal": 83,
+      "santa": 80,
+      "nice list": 77,
+      "checking twice": 74,
+      "list": 71,
+      "children": 68,
+      "christmas": 65
+    }
+  },
+  {
+    "day": 91,
+    "title": "Christmas Word 091",
+    "answer": "nice list",
+    "aliases": [
+      "nice lists",
+      "nicelist"
+    ],
+    "groups": {
+      "santa_team": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "good list": 98,
+      "santa nice list": 95,
+      "good behavior": 92,
+      "well behaved": 89,
+      "nice": 86,
+      "kindness": 83,
+      "santa": 80,
+      "presents": 77,
+      "naughty list": 74,
+      "checking twice": 71,
+      "children": 68,
+      "christmas": 65
+    }
+  },
+  {
+    "day": 92,
+    "title": "Christmas Word 092",
+    "answer": "snowshoe",
+    "aliases": [
+      "snowshoes",
+      "snow shoe",
+      "snow shoes"
+    ],
+    "groups": {
+      "winter_transport": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "walking on snow": 98,
+      "snow footwear": 95,
+      "snow walking": 92,
+      "snow trekking": 89,
+      "winter hiking": 86,
+      "snow": 83,
+      "shoe": 80,
+      "winter": 77,
+      "outdoors": 74,
+      "ski": 71,
+      "cold": 68,
+      "footwear": 65
+    }
+  },
+  {
+    "day": 93,
+    "title": "Christmas Word 093",
+    "answer": "ice skate",
+    "aliases": [
+      "ice skates",
+      "iceskate",
+      "iceskates"
+    ],
+    "groups": {
+      "winter_transport": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "skating boot": 98,
+      "figure skate": 95,
+      "skate blade": 92,
+      "ice skating": 89,
+      "skating": 86,
+      "ice rink": 83,
+      "frozen lake": 80,
+      "blade": 77,
+      "winter": 74,
+      "ice": 71,
+      "boot": 68,
+      "sport": 65
+    }
+  },
+  {
+    "day": 94,
+    "title": "Christmas Word 094",
+    "answer": "toboggan",
+    "aliases": [
+      "toboggans",
+      "sled",
+      "sleds"
+    ],
+    "groups": {
+      "winter_transport": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "wooden sled": 98,
+      "downhill sled": 95,
+      "snow sled": 92,
+      "sledding": 89,
+      "sliding": 86,
+      "snow hill": 83,
+      "runners": 80,
+      "sledge": 77,
+      "sleigh": 74,
+      "snow": 71,
+      "winter": 68,
+      "ride": 65
+    }
+  },
+  {
+    "day": 95,
+    "title": "Christmas Word 095",
+    "answer": "pinecone",
+    "aliases": [
+      "pinecones",
+      "pine cone",
+      "pine cones"
+    ],
+    "groups": {
+      "holiday_plants": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "conifer cone": 98,
+      "pine seed cone": 95,
+      "fir cone": 92,
+      "woody cone": 89,
+      "cone": 86,
+      "pine": 83,
+      "fir": 80,
+      "scales": 77,
+      "forest": 74,
+      "wreath": 71,
+      "decoration": 68,
+      "tree": 65
+    }
+  },
+  {
+    "day": 96,
+    "title": "Christmas Word 096",
+    "answer": "poinsettia",
+    "aliases": [
+      "poinsettias"
+    ],
+    "groups": {
+      "holiday_plants": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "christmas flower": 98,
+      "red christmas plant": 95,
+      "red bracts": 92,
+      "festive plant": 89,
+      "red leaves": 86,
+      "flower": 83,
+      "plant": 80,
+      "holly": 77,
+      "greenery": 74,
+      "decoration": 71,
+      "red": 68,
+      "christmas": 65
+    }
+  },
+  {
+    "day": 97,
+    "title": "Christmas Word 097",
+    "answer": "jingle bells",
+    "aliases": [
+      "jinglebells"
+    ],
+    "groups": {
+      "holiday_music": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "jingle all the way": 98,
+      "one horse open sleigh": 95,
+      "sleighing song": 92,
+      "dashing through snow": 89,
+      "christmas song": 86,
+      "sleigh bells": 83,
+      "carol": 80,
+      "bells": 77,
+      "sleigh": 74,
+      "music": 71,
+      "singing": 68,
+      "winter": 65
+    }
+  },
+  {
+    "day": 98,
+    "title": "Christmas Word 098",
+    "answer": "silent night",
+    "aliases": [
+      "silentnight"
+    ],
+    "groups": {
+      "holiday_music": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "holy night": 98,
+      "stille nacht": 95,
+      "peaceful christmas carol": 92,
+      "all is calm": 89,
+      "christmas hymn": 86,
+      "christmas song": 83,
+      "carol": 80,
+      "nativity": 77,
+      "choir": 74,
+      "music": 71,
+      "singing": 68,
+      "peace": 65
+    }
+  },
+  {
+    "day": 99,
+    "title": "Christmas Word 099",
+    "answer": "yule log",
+    "aliases": [
+      "yule logs",
+      "yulelog",
+      "buche de noel"
+    ],
+    "groups": {
+      "fireplace": 84,
+      "traditions": 24
+    },
+    "neighbors": {
+      "christmas log": 98,
+      "burning log": 95,
+      "chocolate log": 92,
+      "log cake": 89,
+      "firewood": 86,
+      "hearth": 83,
+      "log": 80,
+      "fireplace": 77,
+      "chocolate": 74,
+      "christmas tradition": 71,
+      "warmth": 68,
+      "dessert": 65
+    }
+  },
+  {
+    "day": 100,
+    "title": "Christmas Word 100",
+    "answer": "christmas cracker",
+    "aliases": [
+      "christmas crackers",
+      "party cracker"
+    ],
+    "groups": {
+      "traditions": 24
+    },
+    "neighbors": {
+      "pull cracker": 98,
+      "table cracker": 95,
+      "cracker snap": 92,
+      "paper crown": 89,
+      "party snap": 86,
+      "christmas joke": 83,
+      "small prize": 80,
+      "cracker": 77,
+      "christmas dinner": 74,
+      "paper": 71,
+      "celebration": 68,
+      "gift": 65
     }
   }
 ]

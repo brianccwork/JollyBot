@@ -1,4 +1,4 @@
-"""Run the original-style chat bot alongside the existing Netlify /play game."""
+"""Run the original-style chat bot alongside the public !play game."""
 
 from classic_bot import main
 

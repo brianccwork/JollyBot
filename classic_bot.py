@@ -1,13 +1,15 @@
-"""Restore Jolly Bot's chat personality without taking over its Netlify game.
+"""Jolly Bot chat, reactions and public prefix commands.
 
-This client listens to messages and adds reactions. Discord continues delivering
-slash commands and game buttons to the existing HTTP interactions endpoint.
-There is deliberately no command-tree sync, scoring code or seasonal scheduler.
+The persistent worker listens to Discord; the game API saves rounds and points.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+import asyncio
+import hashlib
+import hmac
+import json
 import logging
 import math
 import os
@@ -15,6 +17,9 @@ from pathlib import Path
 import random
 import sys
 import time
+from urllib.parse import urlsplit
+
+import aiohttp
 
 import discord
 from dotenv import load_dotenv
@@ -43,6 +48,7 @@ class Settings:
     greeting: bool = True
     cooldown: float = 0.0
     channel_ids: frozenset[int] = frozenset()
+    game_site: str = "https://dainty-brigadeiros-d17499.netlify.app"
 
 
 def load_settings(require_token: bool = True) -> Settings:
@@ -59,38 +65,31 @@ def load_settings(require_token: bool = True) -> Settings:
         raise ValueError("CHAT_COOLDOWN_SECONDS must be a finite, nonnegative number.")
     if channel <= 0 or guild_id is not None and guild_id <= 0 or any(c <= 0 for c in channels):
         raise ValueError("Discord IDs must be positive integers.")
+    game_site = os.getenv("GAME_SITE_URL", "https://dainty-brigadeiros-d17499.netlify.app").strip().rstrip("/")
+    url = urlsplit(game_site)
+    if url.scheme != "https" or not url.netloc or url.username or url.password or url.query or url.fragment or url.path:
+        raise ValueError("GAME_SITE_URL must be your HTTPS site address without a path.")
     return Settings(token, guild_id, channel, flag("REACT_TO_MESSAGES", True),
-                    flag("STARTUP_GREETING", True), cooldown, channels)
+                    flag("STARTUP_GREETING", True), cooldown, channels, game_site)
 
-
-def game_buttons() -> discord.ui.View:
-    # These IDs are already handled by the existing Netlify application.
-    view = discord.ui.View(timeout=None)
-    for label, action, emoji, style in [
-        ("Start a game", "play", "🌡️", discord.ButtonStyle.success),
-        ("My progress", "progress", "🧦", discord.ButtonStyle.secondary),
-        ("Hints", "hints", "🔎", discord.ButtonStyle.secondary),
-        ("Share card", "share", "🎨", discord.ButtonStyle.secondary),
-        ("How to play", "rules", "📜", discord.ButtonStyle.secondary),
-    ]:
-        custom_id = "jolly:play:v3" if action == "play" else f"jolly:{action}:v2"
-        view.add_item(discord.ui.Button(label=label, emoji=emoji, style=style, custom_id=custom_id))
-    return view
 
 
 HELP = (
     "You ready to get Jolly?! HO HO HO\n"
-    "🎄 Say `jolly` for one of my original replies.\n"
-    "🎄 Send 🎄, 🎅, 🤶 or 😉 and see what I have to say.\n"
-    "🎄 Use `!generatejollyimage` or `!generatejolly` for a classic picture.\n"
-    "🎄 Say `jolly update`, `ho ho ho`, or ask `are you the jolliest of them all?`\n"
-    "🎄 Say `jolly secret` or use `!jollyart` for a little extra chaos.\n"
-    "🎄 Use `/play` or `!play` for a fresh word game whenever you want.\n"
-    "🎄 Five guesses per round. Follow the hot/cold feedback; `/hint` gives a free clue.\n"
-    "🎄 Use `/guess` to reopen your current round, or `/play` to start another.\n"
-    "🎄 Use `/jollyscore` or `!jollyscore` to open your game progress.\n"
-    "🎄 Prefix a supported text command with `?` for a DM.\n"
-    "🎄 Find my secrets... HO HO HO\n"
+    "- 🎄 Say `jolly` for one of my original replies.\n"
+    "- 🎄 Send 🎄, 🎅, 🤶 or 😉 and see what I have to say.\n"
+    "- 🎄 Use `!generatejollyimage` or `!generatejolly` for a classic picture.\n"
+    "- 🎄 Say `jolly update`, `ho ho ho`, or ask `are you the jolliest of them all?`\n"
+    "- 🎄 Say `jolly secret` or use `!jollyart` for a little extra chaos.\n"
+    "- 🎄 Use `!play` for a fresh public game from 100 Christmas words.\n"
+    "  - Use `!guess` to reopen a paused game with the same word and remaining guesses.\n"
+    "  - Use `!guess your word` or the Make a guess button to submit.\n"
+    "  - Five guesses per round. Follow the hot/cold feedback. Play whenever you like.\n"
+    "- 🎄 Use `!jollyscore` for progress, `!share` for a color card, or `!lastgame` for your last result.\n"
+    "- 🎄 Use `!leaderboard` for the Christmas board, opening December 25.\n"
+    "- 🎄 Prefix a supported non-game text command with `?` for a DM.\n"
+    "- 🎄 Find my secrets... HO HO HO\n"
+    "Games and guesses are public. Only you can use your game's buttons.\n"
     "Only the guessing game earns board points. Chat and reactions never use guesses."
 )
 
@@ -100,7 +99,7 @@ class ClassicJollyBot(discord.Client):
         intents = discord.Intents.default()
         intents.message_content = True
         super().__init__(intents=intents, allowed_mentions=discord.AllowedMentions.none(),
-                         activity=discord.Game(name="🎄 Being jolly · /play"))
+                         activity=discord.Game(name="🎄 Being jolly · !play"))
         self.settings = settings
         self.chat_guild_id = settings.guild_id
         self.greeted = False
@@ -117,7 +116,7 @@ class ClassicJollyBot(discord.Client):
             raise ValueError("No classic images found. Keep the images/ directory with the bot.")
 
     async def on_ready(self) -> None:
-        LOG.info("Classic Jolly Bot connected as %s. Netlify still owns /play and scores.", self.user)
+        LOG.info("Jolly Bot connected as %s. Public games start with !play.", self.user)
         channel = self.get_channel(self.settings.announcement_channel)
         if channel is None:
             try:
@@ -137,7 +136,7 @@ class ClassicJollyBot(discord.Client):
             await channel.send(
                 "The Jolliest Possible Bot is Ready for your Use! 🎄🤶🎅\n\n"
                 "The original chat replies and 🎄 reactions are back. Say `help` for commands.\n"
-                "Use `/play` whenever you want a word game. Five guesses per round!"
+                "Use `!play` for a public word game, or `!guess` to reopen yours. Five guesses per round!"
             )
         except discord.HTTPException:
             LOG.warning("Could not send the startup greeting. Chat features remain available.")
@@ -159,21 +158,17 @@ class ClassicJollyBot(discord.Client):
         except discord.HTTPException:
             LOG.debug("Could not react to a message; check Add Reactions and Read Message History.")
 
-    async def reply(self, message: discord.Message, private: bool, content: str, *, image=None, view=None) -> None:
+    async def reply(self, message: discord.Message, private: bool, content: str, *, image=None) -> None:
         destination = message.author if private else message.channel
         kwargs = {}
         if image is not None:
             kwargs["file"] = discord.File(image)
-        if view is not None and message.guild is not None and not private:
-            kwargs["view"] = view
-        elif view is not None:
-            content += "\nUse `/play` inside your Discord server to play the game privately."
         try:
             await destination.send(content, **kwargs)
         except discord.Forbidden:
             if private:
                 try:
-                    await message.channel.send("I couldn't DM you. Try the same command here, or use a slash command for a private game reply.")
+                    await message.channel.send("I couldn't DM you. Try the same command here.")
                 except discord.HTTPException:
                     LOG.warning("Neither the DM nor the fallback message could be sent.")
             else:
@@ -183,6 +178,37 @@ class ClassicJollyBot(discord.Client):
         finally:
             if "file" in kwargs:
                 kwargs["file"].close()
+
+    async def game_command(self, message: discord.Message, action: str, word: str = "") -> None:
+        payload = {"action": action, "guildId": str(message.guild.id),
+                   "channelId": str(message.channel.id), "userId": str(message.author.id),
+                   "userName": str(message.author.display_name)[:80], "messageId": str(message.id)}
+        if action == "guess":
+            payload["word"] = word
+        body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        url = self.settings.game_site + "/.netlify/functions/chat-game"
+        try:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=45)) as session:
+                for attempt in range(2):
+                    timestamp = str(int(time.time()))
+                    signature = hmac.new(self.settings.token.encode(), timestamp.encode() + b"." + body,
+                                         hashlib.sha256).hexdigest()
+                    async with session.post(url, data=body, headers={
+                        "Content-Type": "application/json", "x-jolly-chat-timestamp": timestamp,
+                        "x-jolly-chat-signature": signature,
+                    }, allow_redirects=False) as response:
+                        result = await response.json(content_type=None)
+                        if response.status == 200 and result.get("ok"):
+                            return
+                        if response.status < 500:
+                            break
+                    if attempt == 0:
+                        await asyncio.sleep(2)
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
+            # The command message ID stays the same on retries; a guess is never charged twice.
+            LOG.warning("The game API could not confirm a chat command. Check GAME_SITE_URL and the shared token.")
+        await self.reply(message, False, "The workshop couldn't confirm that reply. Type `!guess` to reopen your saved game. "
+                         "The host should check the game deployment, GAME_SITE_URL and the shared DISCORD_TOKEN.")
 
     async def on_message(self, message: discord.Message) -> None:
         if not self.accepts(message):
@@ -196,17 +222,27 @@ class ClassicJollyBot(discord.Client):
         if not text:
             return
 
-        view, image = None, None
+        # Recognize the command first: a game word such as "help" cannot trigger chat.
+        parts = text.split(maxsplit=1)
+        command, argument = parts[0], parts[1] if len(parts) > 1 else ""
+        game_actions = {"!play": "play", "!guess": "guess" if argument.strip() else "resume",
+                        "!jollyscore": "jollyscore", "!score": "jollyscore",
+                        "!leaderboard": "leaderboard", "!share": "share", "!lastgame": "lastgame"}
+        if command.casefold() in game_actions:
+            if private or message.guild is None:
+                await self.reply(message, private, "Games are public. Type `!play` or `!guess` inside your Discord server.")
+                return
+            if command.casefold() == "!play" and argument.strip():
+                await self.reply(message, False, "Type `!play` by itself for a fresh game. Use `!guess your word` to guess.")
+                return
+            await self.game_command(message, game_actions[command.casefold()], argument.strip())
+            return
+
+        image = None
         if lowered in {"!generatejolly", "!generatejollyimage"}:
             content, image = "Remember to be Jolly!", random.choice(self.images)
-        elif lowered in {"!play", "!guessathon"}:
-            content, view = "🎄 Fancy a word game? Use `/play` or Start a game below. Five guesses per round; play whenever you want!", game_buttons()
-        elif lowered == "!guess" or lowered.startswith("!guess "):
-            content, view = "Keep your guesses secret! Use `/play`, `/guess`, or Make a guess below. Typing a guess in chat never spends an attempt.", game_buttons()
-        elif lowered.startswith("!jollyscore") or lowered in {"!score", "!leaderboard"}:
-            content, view = "🏆 Use My progress below or `/jollyscore` for your private game points. The public board opens December 25. Ordinary chat adds zero points.", game_buttons()
         elif lowered.startswith("!advent"):
-            content, view = "📦 The old Advent activity is archived. Scheduled posts are just the Christmas countdown. Use `/play` whenever you want a guessing game!", game_buttons()
+            content = "📦 The old Advent activity is archived. Scheduled posts are just the Christmas countdown. Use `!play` whenever you want a guessing game!"
         elif "help" in lowered:
             content = HELP
         elif lowered in {"jolly secret", "!secret", "elf radio", "cookie audit", "sudo jolly", "north pole confidential"}:
@@ -227,7 +263,7 @@ class ClassicJollyBot(discord.Client):
             self.reply_times[key] = now
             if len(self.reply_times) > 2000:
                 self.reply_times = {k: t for k, t in self.reply_times.items() if now - t < 600}
-        await self.reply(message, private, content, image=image, view=view)
+        await self.reply(message, private, content, image=image)
 
 
 def main() -> int:

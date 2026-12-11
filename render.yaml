@@ -1,5 +1,5 @@
 # Optional always-on chat worker. Review Render's worker plan before creating it.
-# Your existing Netlify project continues handling /play and saving game points.
+# Your existing Netlify project continues saving game points and handling buttons.
 services:
   - type: worker
     name: jolly-classic-chat
@@ -11,6 +11,8 @@ services:
     envVars:
       - key: DISCORD_TOKEN
         sync: false
+      - key: GAME_SITE_URL
+        value: "https://dainty-brigadeiros-d17499.netlify.app"
       - key: GUILD_ID
         sync: false
       - key: ANNOUNCEMENT_CHANNEL_ID

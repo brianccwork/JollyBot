@@ -12,7 +12,7 @@ export default async function(request) {
   const settings=loadConfig(),repo=productionRepository(settings),game=new Game(repo,{cooldown:settings.cooldown}),discord=new Discord(settings);
   const interaction=JSON.parse(raw);
   try {
-    await processInteraction(interaction,settings,game,discord,{signedAt:new Date(Number(request.headers.get("x-signature-timestamp"))*1000)});
+    await processInteraction(interaction,settings,game,discord);
   } catch (error) {
     console.error("Background interaction failed:",error.name,error.status||"");
     // Throwing activates Netlify's retry. Recorded interaction IDs prevent double scoring.

@@ -1,5 +1,7 @@
 from dataclasses import replace
 import hashlib
+import hmac
+import json
 import os
 from pathlib import Path
 from types import SimpleNamespace
@@ -8,7 +10,7 @@ from unittest.mock import AsyncMock, Mock, patch
 
 import discord
 
-from classic_bot import ClassicJollyBot, Settings, ROOT, game_buttons, load_settings
+from classic_bot import ClassicJollyBot, Settings, ROOT, HELP, load_settings
 from responses import JOLLY_PHRASES
 
 
@@ -21,7 +23,7 @@ class ClassicTests(unittest.IsolatedAsyncioTestCase):
         self.settings = Settings(token="test-token", guild_id=100)
         self.bot = ClassicJollyBot(self.settings)
         self.channel = SimpleNamespace(id=1395104693847326941, guild=SimpleNamespace(id=100), send=AsyncMock())
-        self.author = SimpleNamespace(id=200, bot=False, send=AsyncMock())
+        self.author = SimpleNamespace(id=200, bot=False, display_name="Player", send=AsyncMock())
         self.scores_path = ROOT / "data" / "jolly_scores.json"
         self.scores_hash = hashlib.sha256(self.scores_path.read_bytes()).hexdigest()
 
@@ -31,7 +33,7 @@ class ClassicTests(unittest.IsolatedAsyncioTestCase):
 
     def message(self, content="ordinary chat", **extra):
         values = dict(author=self.author, guild=SimpleNamespace(id=100), channel=self.channel,
-                      content=content, webhook_id=None, add_reaction=AsyncMock())
+                      content=content, id=888888888888888888, webhook_id=None, add_reaction=AsyncMock())
         values.update(extra)
         return SimpleNamespace(**values)
 
@@ -64,7 +66,11 @@ class ClassicTests(unittest.IsolatedAsyncioTestCase):
     async def test_help_mentions_anytime_play_five_per_round_and_no_daily_reset(self):
         await self.bot.on_message(self.message("help"))
         content = self.channel.send.call_args.args[0]
-        self.assertIn("/play", content)
+        self.assertIn("!play", content)
+        self.assertNotIn("/play", content)
+        self.assertNotIn("/guess", content)
+        self.assertNotIn("hint", content.casefold())
+        self.assertIn("\n  - Use `!guess` to reopen a paused game", content)
         self.assertIn("whenever", content)
         self.assertIn("Five guesses per round", content)
         self.assertIn("!generatejolly", content)
@@ -142,22 +148,68 @@ class ClassicTests(unittest.IsolatedAsyncioTestCase):
             message.add_reaction.assert_awaited_once()
         self.assertEqual(self.channel.send.await_count, 1)
 
-    async def test_play_prefix_links_to_the_existing_netlify_buttons(self):
-        await self.bot.on_message(self.message("!play"))
-        kwargs = self.channel.send.call_args.kwargs
-        self.assertEqual(kwargs["view"].children[0].custom_id, "jolly:play:v3")
-        self.assertTrue(kwargs["view"].is_persistent())
+    async def test_play_starts_through_the_signed_api_without_a_duplicate_chat_reply(self):
+        self.bot.game_command = AsyncMock()
+        message = self.message("!play")
+        await self.bot.on_message(message)
+        self.bot.game_command.assert_awaited_once_with(message, "play", "")
+        self.channel.send.assert_not_awaited()
 
-    async def test_raw_guesses_do_not_enter_a_game(self):
-        await self.bot.on_message(self.message("!guess mistletoe"))
-        self.assertIn("never spends an attempt", self.channel.send.call_args.args[0])
-        self.assertIn("view", self.channel.send.call_args.kwargs)
+    async def test_guess_without_an_argument_reopens_instead_of_restarting(self):
+        self.bot.game_command = AsyncMock()
+        message = self.message("!guess")
+        await self.bot.on_message(message)
+        self.bot.game_command.assert_awaited_once_with(message, "resume", "")
 
-    async def test_score_prefix_opens_game_progress_without_awarding_chat_points(self):
-        await self.bot.on_message(self.message("!jollyscore"))
-        self.assertIn("private game points", self.channel.send.call_args.args[0])
-        ids = {button.custom_id for button in self.channel.send.call_args.kwargs["view"].children}
-        self.assertIn("jolly:progress:v2", ids)
+    async def test_guess_words_do_not_trigger_the_original_chat_handlers(self):
+        self.bot.game_command = AsyncMock()
+        for word in ["help", "jolly", "rudolph", "ho ho ho"]:
+            message = self.message("!guess " + word)
+            await self.bot.on_message(message)
+            self.bot.game_command.assert_awaited_with(message, "guess", word)
+        self.channel.send.assert_not_awaited()
+
+    async def test_game_commands_are_public_and_cannot_start_from_a_dm(self):
+        self.bot.game_command = AsyncMock()
+        await self.bot.on_message(self.message("?!play"))
+        self.bot.game_command.assert_not_awaited()
+        self.assertIn("public", self.author.send.call_args.args[0])
+        await self.bot.on_message(self.message("!play", guild=None))
+        self.bot.game_command.assert_not_awaited()
+
+    async def test_score_command_uses_the_same_game_ledger(self):
+        self.bot.game_command = AsyncMock()
+        message = self.message("!jollyscore")
+        await self.bot.on_message(message)
+        self.bot.game_command.assert_awaited_once_with(message, "jollyscore", "")
+
+    async def test_signed_bridge_uses_string_ids_and_escapes_no_secret_into_chat(self):
+        calls = []
+        class Response:
+            status = 200
+            async def __aenter__(self): return self
+            async def __aexit__(self, *_): pass
+            async def json(self, **_): return {"ok": True}
+        class Session:
+            def __init__(self, **_): pass
+            async def __aenter__(self): return self
+            async def __aexit__(self, *_): pass
+            def post(self, url, **kwargs):
+                calls.append((url, kwargs))
+                return Response()
+        with patch("classic_bot.aiohttp.ClientSession", Session), patch("classic_bot.time.time", return_value=1797012000):
+            await self.bot.game_command(self.message("!guess holly"), "guess", "holly")
+        url, kwargs = calls[0]
+        self.assertTrue(url.endswith("/.netlify/functions/chat-game"))
+        payload = json.loads(kwargs["data"])
+        self.assertEqual(payload["messageId"], "888888888888888888")
+        self.assertIsInstance(payload["userId"], str)
+        self.assertEqual(payload["word"], "holly")
+        timestamp = kwargs["headers"]["x-jolly-chat-timestamp"]
+        expected = hmac.new(b"test-token", timestamp.encode() + b"." + kwargs["data"], hashlib.sha256).hexdigest()
+        self.assertEqual(expected, kwargs["headers"]["x-jolly-chat-signature"])
+        self.assertFalse(kwargs["allow_redirects"])
+        self.channel.send.assert_not_awaited()
 
     async def test_old_advent_activity_stays_archived(self):
         await self.bot.on_message(self.message("!advent"))
@@ -194,6 +246,7 @@ class ClassicTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(settings.token, "existing-token")
         self.assertTrue(settings.react)
         self.assertEqual(settings.cooldown, 0)
+        self.assertEqual(settings.game_site, "https://dainty-brigadeiros-d17499.netlify.app")
 
 
 if __name__ == "__main__":
