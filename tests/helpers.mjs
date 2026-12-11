@@ -19,7 +19,7 @@ export function fixture() {
   const settings=config({DISCORD_TOKEN:"test-only-token",DISCORD_APPLICATION_ID:"111111111111111111",GUILD_ID:"222222222222222222",URL:"https://jolly.example"});
   const blobs=new MemoryBlobs(),repo=new Repository(blobs,{backoff:false});
   let now=new Date("2026-12-10T18:00:00Z"),counter=0;
-  const game=new Game(repo,{clock:()=>now,cooldown:0});
+  const game=new Game(repo,{clock:()=>now,cooldown:0,pick:()=>0});
   const user="333333333333333333",guild=settings.guildId;
   function interaction(extra={}) {
     return {id:`request-${++counter}`,token:"test-interaction-token",application_id:settings.applicationId,
@@ -27,7 +27,8 @@ export function fixture() {
       member:{user:{id:user,username:"Player"},permissions:"0"},data:{name:"play"},...extra};
   }
   const submit=(text,extra={})=>game.submit({guild,user,name:"Player",text,requestId:`guess-${++counter}`,...extra});
-  return {settings,blobs,repo,game,user,guild,interaction,submit,setNow:(value)=>{now=new Date(value);},now:()=>now};
+  const start=(extra={})=>game.start({guild,user,name:"Player",requestId:`start-${++counter}`,...extra});
+  return {settings,blobs,repo,game,user,guild,interaction,submit,start,setNow:(value)=>{now=new Date(value);},now:()=>now};
 }
 
 export class FakeDiscord {

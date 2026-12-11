@@ -1,0 +1,23 @@
+# Optional always-on chat worker. Review Render's worker plan before creating it.
+# Your existing Netlify project continues handling /play and saving game points.
+services:
+  - type: worker
+    name: jolly-classic-chat
+    runtime: python
+    plan: starter
+    numInstances: 1
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: ANNOUNCEMENT_CHANNEL_ID
+        value: "1395104693847326941"
+      - key: REACT_TO_MESSAGES
+        value: "true"
+      - key: STARTUP_GREETING
+        value: "true"
+      - key: CHAT_COOLDOWN_SECONDS
+        value: "0"

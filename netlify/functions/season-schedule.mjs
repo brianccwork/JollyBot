@@ -9,10 +9,10 @@ export default async function() {
   if (!settings.schedule) return new Response(null,{status:204});
   try {
     const game=new Game(productionRepository(settings),{cooldown:settings.cooldown});
-    await new Publisher(settings,game,new Discord(settings)).publish();
+    await new Publisher(settings,game,new Discord(settings)).publishCountdown();
   } catch (error) {
-    console.error("Season schedule failed:",error.name,error.status||"");
-    throw new Error("Scheduled post failed; the next scheduled run will retry.");
+    console.error("Christmas countdown failed:",error.name,error.status||"");
+    throw new Error("Countdown post failed; the next scheduled run will retry.");
   }
   return new Response(null,{status:204});
 }

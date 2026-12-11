@@ -1,0 +1,12 @@
+.env
+.env.*
+node_modules
+.netlify
+.venv
+.git
+__pycache__
+archive
+public
+tests
+tests_classic
+*.log

@@ -2,6 +2,8 @@
 .env.*
 !.env.example
 node_modules/
+.venv/
+.pytest_cache/
 .netlify/
 /public/assets/
 __pycache__/
