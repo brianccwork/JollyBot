@@ -1,6 +1,6 @@
 # Jolly Bot · Classic chat plus public guessing games
 
-The original Jolly Bot replies, 🎄 reactions, pictures and secrets stay active. The optional guessing game starts with **`!play`**, uses **100 Christmas words**, and gives each member **five guesses per round**. Play whenever you like. Only the Christmas countdown runs on a schedule.
+The original Jolly Bot replies, 🎄 reactions, pictures and secrets stay active. The optional guessing game starts with **`!play`**, uses **100 Christmas words**, and gives each member **five guesses and one free hint per round**. Play whenever you like. Use `!hint` or the Get a hint button for a descriptive clue. The hint does not consume a guess or change points; reopen with `!guess` to see it again. Only the Christmas countdown runs on a schedule.
 
 Start with **[UPDATE_SETUP.md](UPDATE_SETUP.md)**. For hosting without your computer, follow **[DISCLOUD_SETUP.md](DISCLOUD_SETUP.md)**. Upload only the separate worker ZIP to Discloud.
 

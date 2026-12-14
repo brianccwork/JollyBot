@@ -100,7 +100,7 @@ test("a correct public modal guess includes the requested GIF and victory card",
 test("help has nested !guess instructions, public play and no clues or slash gameplay",()=>{
   const text=JSON.stringify(rulesEmbed());assert.match(text,/!play/);assert.match(text,/100 Christmas words/);
   assert.match(rulesEmbed().fields[0].value,/\n  - .*!guess/);
-  assert.doesNotMatch(text,/hint|\/play|\/guess|private|per day/i);
+  assert.doesNotMatch(text,/\/play|\/guess|private|per day/i);
 });
 test("unfinished panels hide each of the 100 target answers",async()=>{
   const f=fixture();for(let i=0;i<100;i++){const r=await f.start();assert.doesNotMatch(JSON.stringify(panelEmbed(r)).toLowerCase(),new RegExp("\\b"+pack.puzzles[r.puzzleId-1].answer+"\\b"));}

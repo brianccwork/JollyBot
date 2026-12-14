@@ -84,7 +84,7 @@ HELP = (
     "- 🎄 Use `!play` for a fresh public game from 100 Christmas words.\n"
     "  - Use `!guess` to reopen a paused game with the same word and remaining guesses.\n"
     "  - Use `!guess your word` or the Make a guess button to submit.\n"
-    "  - Five guesses per round. Follow the hot/cold feedback. Play whenever you like.\n"
+    "  - Five guesses per round. Use `!hint` for one free clue. Follow the hot/cold feedback. Play whenever you like.\n"
     "- 🎄 Use `!jollyscore` for progress, `!share` for a color card, or `!lastgame` for your last result.\n"
     "- 🎄 Use `!leaderboard` for the Christmas board, opening December 25.\n"
     "- 🎄 Prefix a supported non-game text command with `?` for a DM.\n"
@@ -231,7 +231,7 @@ class ClassicJollyBot(discord.Client):
         command, argument = parts[0], parts[1] if len(parts) > 1 else ""
         game_actions = {"!play": "play", "!guess": "guess" if argument.strip() else "resume",
                         "!jollyscore": "jollyscore", "!score": "jollyscore",
-                        "!leaderboard": "leaderboard", "!share": "share", "!lastgame": "lastgame"}
+                        "!hint": "hint", "!leaderboard": "leaderboard", "!share": "share", "!lastgame": "lastgame"}
         if command.casefold() in game_actions:
             if private or message.guild is None:
                 await self.reply(message, private, "Games are public. Type `!play` or `!guess` inside your Discord server.")

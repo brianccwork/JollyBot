@@ -69,7 +69,7 @@ class ClassicTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("!play", content)
         self.assertNotIn("/play", content)
         self.assertNotIn("/guess", content)
-        self.assertNotIn("hint", content.casefold())
+        self.assertIn("!hint", content.casefold())
         self.assertIn("\n  - Use `!guess` to reopen a paused game", content)
         self.assertIn("whenever", content)
         self.assertIn("Five guesses per round", content)
